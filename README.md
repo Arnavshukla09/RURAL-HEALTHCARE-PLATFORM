@@ -8,6 +8,8 @@
 
 Updated **24 November 2026** for repository maintenance against local baseline `97036cd`. Implementation/evidence commits `4c03bec` and `d909403` remain the recorded source of earlier full CI results; this cleanup has separate local verification. The project overview, all 11 numbered sections and diagrams are retained.
 
+The **8 December 2026** quality pass corrects list continuation, binds health measurements to the authenticated patient, and improves header/assistant keyboard access. Current local evidence is **356 unit tests**, **25 public/assistant Chromium journeys**, and **20 Python contracts**; live database and authenticated role journeys require their separate local stack. See [testing](docs/TESTING.md) and [the verification runbook](docs/VERIFICATION.md).
+
 An offline-first, mobile Progressive Web Application (PWA) engineered for rural and resource-constrained healthcare environments in India. Built with a serverless Backend-For-Frontend (BFF) architecture, the platform provides atomic appointment scheduling, WebRTC teleconsultations, pan-India PostGIS facility lookups, emergency visual first-aid triage, offline mutation queuing with exponential backoff, and local HL7 FHIR R4 clinical document export modeled on ABDM/NRCES profiles. National gateway integration and identity verification remain separate work.
 
 The persistent voice avatar now provides native guided workflows in all 13 selected languages, emergency-first local guidance, pictorial controls, and server-confirmed appointment actions. Speech depends on available device engines or the optional owned inference service. Model snapshots are pinned once; that service uses port **8765** and makes no runtime model downloads. See [one-time setup and verification limits](docs/VOICE_ASSISTANT_SETUP.md). Offline replay requires both new forward migrations described there; no unlimited hosted-service or background-microphone entitlement is implied.
@@ -162,7 +164,7 @@ flowchart TD
     Page --> Requested["Requested: Inspect Actual Page Result"]
 ```
 
-The floating UI separates **Chat** from **Actions**; language/offline settings collapse behind the settings icon. Font, contrast, read, replay, Stop, Cancel and emergency controls remain available. Current source coverage is **509 registered templates**, **499 reachable candidates**, **28 page entries** and **100 reachable files**. Wrappers, hidden/disabled states and explicit handoffs are included; these counts do not certify every live action.
+The floating UI separates **Chat** from **Actions**; language/offline settings collapse behind the settings icon. Font, contrast, read, replay, Stop, Cancel and emergency controls remain available. Current source coverage is **507 registered templates**, **501 reachable candidates**, **28 page entries** and **100 reachable files**. Styled-link wrappers count once; hidden/disabled states and explicit handoffs are included. These counts do not certify every live action.
 
 Cancelling a dialogue cannot roll back an already submitted write. The assistant revokes old callbacks and confirmations while retaining the need to reconcile that transaction's authoritative receipt. See [HANDS_FREE_IMPLEMENTATION.md](docs/HANDS_FREE_IMPLEMENTATION.md) for full behavior.
 

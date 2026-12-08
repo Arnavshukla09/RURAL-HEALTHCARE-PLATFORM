@@ -48,8 +48,10 @@ export function MobileMenu({
   onLogout,
 }: MobileMenuProps) {
   return (
-    <div
-      className={`md:hidden border-t py-3 space-y-1 ${
+    <nav
+      id="mobile-navigation"
+      aria-label={en ? "Mobile navigation" : "मोबाइल नेविगेशन"}
+      className={`md:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t py-3 space-y-1 ${
         role !== "patient" ? "border-white/20" : "border-gray-100 bg-white"
       }`}
     >
@@ -157,9 +159,10 @@ export function MobileMenu({
           {SUPPORTED_LANGUAGES.map((l) => (
             <button data-voice-control="ui.9bc49ff927622cfc"
               key={l.code}
-              onClick={() => {
+              onClick={event => {
                 setLanguage(l.code)
                 setMobileMenuOpen(false)
+                event.currentTarget.closest("header")?.querySelector<HTMLButtonElement>('[aria-controls="mobile-navigation"]')?.focus()
               }}
               className={`px-2.5 py-1 text-xs rounded-md border font-medium transition ${
                 language === l.code
@@ -180,17 +183,16 @@ export function MobileMenu({
             {en ? "Logout" : "लॉगआउट"}
           </button>
         ) : (
-          <Link data-voice-control="ui.4f0c1a9dc3b76beb"
-            href="/login"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block w-full"
-          >
-            <Button data-voice-control="ui.9e2b6c402ae34d33" size="sm" className="w-full gradient-primary text-white">
+          <Button asChild size="sm" className="w-full gradient-primary text-white">
+            <Link data-voice-control="ui.4f0c1a9dc3b76beb"
+              href="/login"
+              onClick={() => setMobileMenuOpen(false)}
+            >
               {en ? "Login / Register" : "लॉगिन / पंजीकरण"}
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         )}
       </div>
-    </div>
+    </nav>
   )
 }

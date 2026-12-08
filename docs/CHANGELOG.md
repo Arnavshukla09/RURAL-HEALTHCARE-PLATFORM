@@ -1,5 +1,14 @@
 # Changelog
 
+## 8 December 2026 - pagination, measurement ownership and keyboard access
+
+- Centralized cursor validation and compound timestamp/ID continuation across the list handlers; health measurements now order and continue by `recorded_at`. Existing response aliases, access filters and record redaction are preserved. Historical null ordering timestamps remain a separately documented data-policy decision.
+- Bound health-measurement writes to the authenticated patient profile, ignoring client ownership and failing without success data when authorization, validation or the database rejects the request.
+- Made the home control keyboard accessible, added header disclosure state/Escape/focus behavior, bounded mobile navigation scrolling and removed nested login buttons/links. The nonmodal assistant handles explicit opening and dismissal focus without taking focus when restored from the session.
+- Fixed shorthand `Button asChild` recognition and included Next links in the static control inventory; regenerated source hashes and stable registrations. Kept Playwright runner output separate from verification process/evidence files.
+- Local verification: 356 unit tests in 51 files, 25 Chromium public/assistant journeys, the verification skill's health-information journey, 20 Python contracts, type/lint/source, migration integrity, Knip, documentation/publication/client-boundary gates, dataset audit and 21 offline benchmark checks passed. Dependency audit passed under the existing expiring advisory allowlist. Integration smoke passed 3 checks and skipped 26 live-database cases; authenticated database/browser journeys and real-device speech were not run.
+- Production build passed with synthetic service configuration after retrying the existing Google Fonts fetch with network access. Supabase Edge-runtime and webpack cache warnings remain. A deliberate removal of measurement ownership binding failed its new regression; restoring the source returned all five focused tests to green, without any database writes.
+
 ## 24 November 2026 - repository maintenance and study guide
 
 - Preserved all application components, compatibility exports, route paths, public/offline assets, dataset inputs, model adapters, migrations, license and historical audit evidence. No production database operation, push, deployment or Git history rewrite was performed.

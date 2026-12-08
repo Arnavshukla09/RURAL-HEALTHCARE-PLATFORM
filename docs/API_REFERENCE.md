@@ -24,6 +24,16 @@ Updated 23 November 2026. [CURRENT_ENDPOINTS.md](CURRENT_ENDPOINTS.md) is genera
 
 Refer to the handler/service source for exact request schema. Do not invent fields from a model prompt. Common errors are validation 400/415, missing auth 401, forbidden action 403, missing resource 404, slot conflict 409, oversized content 413, rate limit 429 and unavailable/missing infrastructure 503. Individual legacy handlers can retain their own status conventions.
 
+## List continuation
+
+Appointments, notifications, doctor requests and medical records use descending `(created_at, id)` cursors. Health measurements use `(recorded_at, id)` so entering an older measurement later does not change its clinical time order. Every continuation includes the ID tie breaker; rows sharing a timestamp remain reachable on the next page.
+
+The opaque base64url JSON cursor retains its existing `createdAt` and `id` keys. For health data, `createdAt` carries the ordering measurement time. Timestamp offsets and fractional seconds are preserved. Invalid JSON, timestamps or UUIDs are ignored consistently and restart the list; clients should pass the returned `nextCursor` unchanged. Access filters, record redaction and response aliases remain independent of pagination. This fix covers populated timestamp values; historical rows with null ordering timestamps still need a separate data policy.
+
+## Health measurement ownership
+
+`POST /api/health-data` resolves the authenticated account's patient profile and assigns its ID after validating measurement fields. A client-supplied `patient_id` cannot choose the owner. Anonymous requests return 401, missing profiles return 404, invalid measurements return 400, and failed database writes return 500 without success data. Handler tests use a deterministic Supabase transport; live database/RLS proof remains separate.
+
 ## Voice wire limits
 
 POST accepts strict JSON for speak/chat or multipart for transcribe. Canonical language codes are en, hi, mr, bn, te, ta, gu, kn, pa, or, ml, as and ur. Chat input is at most 800 characters, speech text 1200, recording 20 seconds and PCM WAV 2 MiB. Raw JSON and multipart envelopes are additionally bounded while reading. JSON upstream replies are capped at 16,000 bytes; WAV output at 4 MiB, with RIFF/WAVE signature and audio/wav checks. Transcripts are truncated to 2000 characters and dialogue replies to 1200.

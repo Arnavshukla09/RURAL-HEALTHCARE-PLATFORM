@@ -9,6 +9,7 @@ import type { useVoiceSession } from "./useVoiceSession"
 import type { usePageController } from "./usePageController"
 
 interface Props {
+  panelRef: RefObject<HTMLElement>
   workflow: ReturnType<typeof useAssistantWorkflow>; voice: ReturnType<typeof useVoiceSession>; controller: ReturnType<typeof usePageController>
   language: string; setLanguage: (language: string) => void; online: boolean; installing: boolean; offlineReady: boolean; mediaBlocked: boolean
   input: string; setInput: (value: string) => void; scroll: RefObject<HTMLDivElement>
@@ -47,8 +48,9 @@ export function AssistantPanel(props: Props) {
   }, [hasActions, workflow.stage, workflow.choices, controller.menu])
   useEffect(() => { if (pane === "chat") scroll.current?.scrollTo({ top: scroll.current.scrollHeight }) }, [pane, scroll])
   const cancel = () => { voice.interrupt(); controller.clear(); workflow.cancelTask(); workflow.say(controller.prompt("cancelled")); setPane("chat") }
-  return <section role="dialog" aria-modal="false" aria-labelledby="voice-assistant-title"
-    className="fixed bottom-20 right-3 z-50 flex max-h-[min(680px,calc(100dvh-110px))] w-[calc(100vw-24px)] max-w-[420px] flex-col overflow-hidden rounded-3xl border border-teal-100 bg-white shadow-2xl md:bottom-6 md:right-6">
+  return <section ref={props.panelRef} role="dialog" aria-modal="false" aria-labelledby="voice-assistant-title" tabIndex={-1}
+    onKeyDown={event => { if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); props.onClose() } }}
+    className="fixed bottom-20 right-3 z-50 flex max-h-[min(680px,calc(100dvh-110px))] w-[calc(100vw-24px)] max-w-[420px] flex-col overflow-hidden rounded-3xl border border-teal-100 bg-white shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 md:bottom-6 md:right-6">
     <header className="flex shrink-0 items-center gap-2 bg-teal-800 px-3 py-2 text-white">
       <AvatarFace state={busy ? "thinking" : voice.status} small/>
       <div className="min-w-0 flex-1"><h2 id="voice-assistant-title" className="text-sm font-bold">RuralHealth</h2><p className="truncate text-xs text-teal-100" aria-live="polite">{t(busy ? "working" : voice.status === "listening" ? "listening" : "ready")}</p></div>

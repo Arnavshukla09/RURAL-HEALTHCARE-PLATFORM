@@ -2417,11 +2417,11 @@
   },
   "ui.97c3a73eeb7cfd62": {
     "file": "components/header/index.tsx",
-    "tag": "div",
+    "tag": "button",
     "policy": "confirm",
     "secure": false,
-    "fieldType": "",
-    "line": 110
+    "fieldType": "button",
+    "line": 135
   },
   "ui.66bf882d0b762e2d": {
     "file": "components/header/parts/DesktopNav.tsx",
@@ -2460,7 +2460,7 @@
     "tag": "button",
     "policy": "local",
     "secure": false,
-    "fieldType": "",
+    "fieldType": "button",
     "line": 124
   },
   "ui.554a327d8d147076": {
@@ -2469,7 +2469,7 @@
     "policy": "local",
     "secure": false,
     "fieldType": "",
-    "line": 142
+    "line": 145
   },
   "ui.e40b072bb6b47cb6": {
     "file": "components/header/parts/DesktopNav.tsx",
@@ -2477,7 +2477,7 @@
     "policy": "local",
     "secure": false,
     "fieldType": "",
-    "line": 159
+    "line": 162
   },
   "ui.56fb054a105d7f1b": {
     "file": "components/header/parts/MobileMenu.tsx",
@@ -2485,7 +2485,7 @@
     "policy": "local",
     "secure": false,
     "fieldType": "",
-    "line": 62
+    "line": 64
   },
   "ui.bc0c7b4455f5572d": {
     "file": "components/header/parts/MobileMenu.tsx",
@@ -2493,7 +2493,7 @@
     "policy": "local",
     "secure": false,
     "fieldType": "",
-    "line": 72
+    "line": 74
   },
   "ui.0cbe5463fc60f759": {
     "file": "components/header/parts/MobileMenu.tsx",
@@ -2501,7 +2501,7 @@
     "policy": "local",
     "secure": false,
     "fieldType": "",
-    "line": 87
+    "line": 89
   },
   "ui.c912ae6b42347bb1": {
     "file": "components/header/parts/MobileMenu.tsx",
@@ -2509,7 +2509,7 @@
     "policy": "local",
     "secure": false,
     "fieldType": "",
-    "line": 104
+    "line": 106
   },
   "ui.ce0e7d4f08ede2d0": {
     "file": "components/header/parts/MobileMenu.tsx",
@@ -2517,7 +2517,7 @@
     "policy": "local",
     "secure": false,
     "fieldType": "",
-    "line": 126
+    "line": 128
   },
   "ui.ca79dd067c0f02d9": {
     "file": "components/header/parts/MobileMenu.tsx",
@@ -2525,7 +2525,7 @@
     "policy": "local",
     "secure": false,
     "fieldType": "",
-    "line": 141
+    "line": 143
   },
   "ui.9bc49ff927622cfc": {
     "file": "components/header/parts/MobileMenu.tsx",
@@ -2533,7 +2533,7 @@
     "policy": "local",
     "secure": false,
     "fieldType": "",
-    "line": 158
+    "line": 160
   },
   "ui.b644278e54304d80": {
     "file": "components/header/parts/MobileMenu.tsx",
@@ -2541,7 +2541,7 @@
     "policy": "confirm",
     "secure": false,
     "fieldType": "",
-    "line": 175
+    "line": 178
   },
   "ui.4f0c1a9dc3b76beb": {
     "file": "components/header/parts/MobileMenu.tsx",
@@ -2549,22 +2549,14 @@
     "policy": "link",
     "secure": false,
     "fieldType": "",
-    "line": 183
-  },
-  "ui.9e2b6c402ae34d33": {
-    "file": "components/header/parts/MobileMenu.tsx",
-    "tag": "Button",
-    "policy": "confirm",
-    "secure": false,
-    "fieldType": "",
-    "line": 188
+    "line": 187
   },
   "ui.0fc8b60655e6d8dd": {
     "file": "components/header/parts/UserMenu.tsx",
     "tag": "button",
     "policy": "local",
     "secure": false,
-    "fieldType": "",
+    "fieldType": "button",
     "line": 76
   },
   "ui.6b905cd00f040aee": {
@@ -2573,15 +2565,15 @@
     "policy": "local",
     "secure": false,
     "fieldType": "",
-    "line": 99
+    "line": 102
   },
   "ui.b676390641cad373": {
     "file": "components/header/parts/UserMenu.tsx",
     "tag": "button",
     "policy": "local",
     "secure": false,
-    "fieldType": "",
-    "line": 127
+    "fieldType": "button",
+    "line": 131
   },
   "ui.e026c45828ae746a": {
     "file": "components/header/parts/UserMenu.tsx",
@@ -2589,7 +2581,7 @@
     "policy": "local",
     "secure": false,
     "fieldType": "",
-    "line": 160
+    "line": 167
   },
   "ui.7b956c377b82c0b5": {
     "file": "components/header/parts/UserMenu.tsx",
@@ -2597,7 +2589,7 @@
     "policy": "local",
     "secure": false,
     "fieldType": "",
-    "line": 168
+    "line": 175
   },
   "ui.dc96e66960c96c7c": {
     "file": "components/header/parts/UserMenu.tsx",
@@ -2605,7 +2597,7 @@
     "policy": "local",
     "secure": false,
     "fieldType": "",
-    "line": 174
+    "line": 181
   },
   "ui.dcfb72b70dbe4560": {
     "file": "components/header/parts/UserMenu.tsx",
@@ -2613,7 +2605,7 @@
     "policy": "local",
     "secure": false,
     "fieldType": "",
-    "line": 180
+    "line": 187
   },
   "ui.b53120ce220a3363": {
     "file": "components/header/parts/UserMenu.tsx",
@@ -2621,7 +2613,7 @@
     "policy": "local",
     "secure": false,
     "fieldType": "",
-    "line": 186
+    "line": 193
   },
   "ui.bd4209cb75b3e89a": {
     "file": "components/header/parts/UserMenu.tsx",
@@ -2629,7 +2621,7 @@
     "policy": "local",
     "secure": false,
     "fieldType": "",
-    "line": 192
+    "line": 199
   },
   "ui.58c47c0a0e56e69e": {
     "file": "components/header/parts/UserMenu.tsx",
@@ -2637,7 +2629,7 @@
     "policy": "local",
     "secure": false,
     "fieldType": "",
-    "line": 202
+    "line": 209
   },
   "ui.2bbf473ee899f2ea": {
     "file": "components/header/parts/UserMenu.tsx",
@@ -2645,7 +2637,7 @@
     "policy": "local",
     "secure": false,
     "fieldType": "",
-    "line": 208
+    "line": 215
   },
   "ui.619f066a13f32c6a": {
     "file": "components/header/parts/UserMenu.tsx",
@@ -2653,7 +2645,7 @@
     "policy": "local",
     "secure": false,
     "fieldType": "",
-    "line": 214
+    "line": 221
   },
   "ui.1de631a95db634df": {
     "file": "components/header/parts/UserMenu.tsx",
@@ -2661,7 +2653,7 @@
     "policy": "local",
     "secure": false,
     "fieldType": "",
-    "line": 220
+    "line": 227
   },
   "ui.c586a27c38836477": {
     "file": "components/header/parts/UserMenu.tsx",
@@ -2669,7 +2661,7 @@
     "policy": "local",
     "secure": false,
     "fieldType": "",
-    "line": 226
+    "line": 233
   },
   "ui.c3a9069f64125cfc": {
     "file": "components/header/parts/UserMenu.tsx",
@@ -2677,7 +2669,7 @@
     "policy": "local",
     "secure": false,
     "fieldType": "",
-    "line": 232
+    "line": 239
   },
   "ui.ad890ba90b0c9548": {
     "file": "components/header/parts/UserMenu.tsx",
@@ -2685,7 +2677,7 @@
     "policy": "local",
     "secure": false,
     "fieldType": "",
-    "line": 238
+    "line": 245
   },
   "ui.291ffead52c10327": {
     "file": "components/header/parts/UserMenu.tsx",
@@ -2693,7 +2685,7 @@
     "policy": "confirm",
     "secure": false,
     "fieldType": "",
-    "line": 247
+    "line": 254
   },
   "ui.55f99e1358361bd8": {
     "file": "components/header/parts/UserMenu.tsx",
@@ -2701,15 +2693,7 @@
     "policy": "link",
     "secure": false,
     "fieldType": "",
-    "line": 259
-  },
-  "ui.9a7558a5f5884bfd": {
-    "file": "components/header/parts/UserMenu.tsx",
-    "tag": "Button",
-    "policy": "confirm",
-    "secure": false,
-    "fieldType": "",
-    "line": 260
+    "line": 267
   },
   "ui.c6977dd8ab9d9977": {
     "file": "components/header/parts/UserMenu.tsx",
@@ -2717,15 +2701,15 @@
     "policy": "local",
     "secure": false,
     "fieldType": "",
-    "line": 267
+    "line": 274
   },
   "ui.14efcc2bd8643201": {
     "file": "components/header/parts/UserMenu.tsx",
     "tag": "Button",
     "policy": "local",
     "secure": false,
-    "fieldType": "",
-    "line": 278
+    "fieldType": "button",
+    "line": 285
   },
   "ui.00dc9566c3079571": {
     "file": "components/health-info-hub/index.tsx",
@@ -2973,7 +2957,7 @@
     "policy": "confirm",
     "secure": false,
     "fieldType": "",
-    "line": 176
+    "line": 165
   },
   "ui.e852313112d51e5a": {
     "file": "components/JitsiMeeting.tsx",
@@ -2981,7 +2965,7 @@
     "policy": "confirm",
     "secure": false,
     "fieldType": "",
-    "line": 201
+    "line": 190
   },
   "ui.6f2a99b18f080b6c": {
     "file": "components/LandingPage.tsx",
@@ -3837,7 +3821,7 @@
     "policy": "assistant",
     "secure": false,
     "fieldType": "button",
-    "line": 55
+    "line": 57
   },
   "ui.8325c9a5a93fd6d8": {
     "file": "components/voice-assistant/AssistantPanel.tsx",
@@ -3845,7 +3829,7 @@
     "policy": "assistant",
     "secure": false,
     "fieldType": "button",
-    "line": 56
+    "line": 58
   },
   "ui.990a6c99cc1af3ff": {
     "file": "components/voice-assistant/AssistantPanel.tsx",
@@ -3853,7 +3837,7 @@
     "policy": "assistant",
     "secure": false,
     "fieldType": "button",
-    "line": 57
+    "line": 59
   },
   "ui.8b80606d3332eb6d": {
     "file": "components/voice-assistant/AssistantPanel.tsx",
@@ -3861,7 +3845,7 @@
     "policy": "assistant",
     "secure": false,
     "fieldType": "",
-    "line": 60
+    "line": 62
   },
   "ui.2780b6939ae9ab96": {
     "file": "components/voice-assistant/AssistantPanel.tsx",
@@ -3869,7 +3853,7 @@
     "policy": "assistant",
     "secure": false,
     "fieldType": "button",
-    "line": 63
+    "line": 65
   },
   "ui.6e797b6f58a9e21e": {
     "file": "components/voice-assistant/AssistantPanel.tsx",
@@ -3877,7 +3861,7 @@
     "policy": "assistant",
     "secure": false,
     "fieldType": "button",
-    "line": 66
+    "line": 68
   },
   "ui.88bc1f0893e2717b": {
     "file": "components/voice-assistant/AssistantPanel.tsx",
@@ -3885,7 +3869,7 @@
     "policy": "assistant",
     "secure": false,
     "fieldType": "button",
-    "line": 77
+    "line": 79
   },
   "ui.58626b9cb2ade380": {
     "file": "components/voice-assistant/AssistantPanel.tsx",
@@ -3893,7 +3877,7 @@
     "policy": "assistant",
     "secure": false,
     "fieldType": "button",
-    "line": 78
+    "line": 80
   },
   "ui.658a6b18f7f0c944": {
     "file": "components/voice-assistant/AssistantPanel.tsx",
@@ -3901,7 +3885,7 @@
     "policy": "assistant",
     "secure": false,
     "fieldType": "button",
-    "line": 79
+    "line": 81
   },
   "ui.361a4716ee08ea42": {
     "file": "components/voice-assistant/AssistantPanel.tsx",
@@ -3909,7 +3893,7 @@
     "policy": "assistant",
     "secure": false,
     "fieldType": "button",
-    "line": 79
+    "line": 81
   },
   "ui.942e30c956f9b2f3": {
     "file": "components/voice-assistant/AssistantPanel.tsx",
@@ -3917,7 +3901,7 @@
     "policy": "assistant",
     "secure": false,
     "fieldType": "button",
-    "line": 80
+    "line": 82
   },
   "ui.3aff41b469e06540": {
     "file": "components/voice-assistant/AssistantPanel.tsx",
@@ -3925,7 +3909,7 @@
     "policy": "assistant",
     "secure": false,
     "fieldType": "button",
-    "line": 81
+    "line": 83
   },
   "ui.fb8d78ae84c95c3f": {
     "file": "components/voice-assistant/AssistantPanel.tsx",
@@ -3933,7 +3917,7 @@
     "policy": "assistant",
     "secure": false,
     "fieldType": "",
-    "line": 84
+    "line": 86
   },
   "ui.9d1aaab16b8150af": {
     "file": "components/voice-assistant/AssistantPanel.tsx",
@@ -3941,7 +3925,7 @@
     "policy": "assistant",
     "secure": false,
     "fieldType": "",
-    "line": 85
+    "line": 87
   },
   "ui.33b2694ab5005c31": {
     "file": "components/voice-assistant/AssistantPanel.tsx",
@@ -3949,7 +3933,7 @@
     "policy": "assistant",
     "secure": false,
     "fieldType": "",
-    "line": 85
+    "line": 87
   },
   "ui.41d797e82355b2ef": {
     "file": "components/voice-assistant/AssistantPanel.tsx",
@@ -3957,7 +3941,7 @@
     "policy": "assistant",
     "secure": false,
     "fieldType": "submit",
-    "line": 85
+    "line": 87
   },
   "ui.43d3b9d44db0c9b7": {
     "file": "components/voice-assistant/AssistantPanel.tsx",
@@ -3965,7 +3949,7 @@
     "policy": "assistant",
     "secure": false,
     "fieldType": "button",
-    "line": 86
+    "line": 88
   },
   "ui.18cbf23cb6405eaf": {
     "file": "components/voice-assistant/AssistantPanel.tsx",
@@ -3973,7 +3957,7 @@
     "policy": "assistant",
     "secure": false,
     "fieldType": "button",
-    "line": 86
+    "line": 88
   },
   "ui.f88049b789a89920": {
     "file": "components/voice-assistant/AssistantPanel.tsx",
@@ -3981,7 +3965,7 @@
     "policy": "assistant",
     "secure": false,
     "fieldType": "button",
-    "line": 86
+    "line": 88
   },
   "ui.6bf10c81f8905fba": {
     "file": "components/voice-assistant/AssistantPanel.tsx",
@@ -3989,7 +3973,7 @@
     "policy": "assistant",
     "secure": false,
     "fieldType": "button",
-    "line": 87
+    "line": 89
   },
   "ui.41f7f8e77eec6464": {
     "file": "components/voice-assistant/AssistantPanel.tsx",
@@ -3997,7 +3981,7 @@
     "policy": "assistant",
     "secure": false,
     "fieldType": "button",
-    "line": 87
+    "line": 89
   },
   "ui.a22bf1e71c1028f5": {
     "file": "components/voice-assistant/index.tsx",
@@ -4005,7 +3989,7 @@
     "policy": "assistant",
     "secure": false,
     "fieldType": "button",
-    "line": 167
+    "line": 181
   },
   "ui.e11ca77cc94ba14e": {
     "file": "components/voice-assistant/MeetingControls.tsx",

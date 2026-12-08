@@ -1,18 +1,15 @@
-import { createClient } from "@/lib/supabase/server"
 import { type NextRequest, NextResponse } from "next/server"
 import { z } from "zod"
 import { checkRateLimit, rateLimitResponse } from "@/lib/rate-limit"
+import { requireUser, getPatientProfile, authErrorResponse } from "@/lib/auth/guard"
+import { parsePaginationParams, paginateResults, paginationContinuation } from "@/lib/pagination"
 
-// Define schema
 const HealthDataSchema = z.object({
   data_type: z.string().min(1),              // e.g. "heart_rate", "steps"
   value: z.number(),                         // numeric reading
   recorded_at: z.string().datetime().optional(), // ISO datetime
   notes: z.string().max(500).optional(),
 })
-
-import { requireUser, getPatientProfile, authErrorResponse } from "@/lib/auth/guard"
-import { parsePaginationParams, paginateResults } from "@/lib/pagination"
 
 export async function GET(request: NextRequest) {
   try {
@@ -42,7 +39,7 @@ export async function GET(request: NextRequest) {
     }
 
     if (cursor) {
-      query = query.lt("created_at", cursor.createdAt)
+      query = query.or(paginationContinuation(cursor, "recorded_at"))
     }
 
     const { data, error } = await query
@@ -51,7 +48,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: "Failed to fetch health data", code: "DB_ERROR" }, { status: 500 })
     }
 
-    const paginated = paginateResults((data ?? []) as any, limit)
+    const paginated = paginateResults(data ?? [], limit, item => item.recorded_at)
     return NextResponse.json({
       data: paginated.data,
       nextCursor: paginated.nextCursor,
@@ -66,18 +63,14 @@ export async function POST(request: NextRequest) {
     const rl = await checkRateLimit(request, "write")
     if (!rl.success) return rateLimitResponse(rl)
 
-    const supabase = await createClient()
-    const {
-      data: { user },
-    } = await supabase.auth.getUser()
-
-    if (!user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+    const { user, supabase } = await requireUser()
+    const patient = await getPatientProfile(user.id)
+    if (!patient) {
+      return NextResponse.json({ error: "Patient record not found", code: "NOT_FOUND" }, { status: 404 })
     }
 
     const body = await request.json()
 
-    // ✅ ADD VALIDATION HERE
     const parsed = HealthDataSchema.safeParse(body)
 
     if (!parsed.success) {
@@ -87,10 +80,9 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // ✅ Use validated data
     const { data, error } = await supabase
       .from("health_data")
-      .insert([{ ...parsed.data }])
+      .insert([{ ...parsed.data, patient_id: patient.id }])
       .select()
 
     if (error) {
@@ -99,6 +91,6 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(data)
   } catch (error) {
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 })
+    return authErrorResponse(error)
   }
 }

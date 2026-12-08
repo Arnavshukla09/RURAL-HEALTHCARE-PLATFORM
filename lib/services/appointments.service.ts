@@ -2,7 +2,7 @@ import { NextResponse } from "next/server"
 import { z } from "zod"
 import { getPatientProfile } from "@/lib/auth/guard"
 import { getAdminClient } from "@/lib/supabase/admin"
-import { parsePaginationParams, paginateResults } from "@/lib/pagination"
+import { parsePaginationParams, paginateResults, paginationContinuation } from "@/lib/pagination"
 
 export const CreateAppointmentSchema = z.object({
   provider_id: z.string().uuid(),
@@ -38,13 +38,11 @@ export async function handleGetAppointments(supabase: any, user: any, searchPara
   if (patient.role === "patient") query = query.eq("patient_id", patient.id)
   if (patient.role === "doctor") query = query.in("provider_id", providerIds)
   if (cursor) {
-    const validCursor = z.object({ createdAt: z.string().datetime(), id: z.string().uuid() }).safeParse(cursor)
-    if (!validCursor.success) return NextResponse.json({ error: "Invalid cursor", code: "VALIDATION_ERROR" }, { status: 400 })
-    query = query.or(`created_at.lt.${cursor.createdAt},and(created_at.eq.${cursor.createdAt},id.lt.${cursor.id})`)
+    query = query.or(paginationContinuation(cursor))
   }
   const { data, error } = await query
   if (error) return NextResponse.json({ error: "Failed to fetch appointments", code: "DB_ERROR" }, { status: 500 })
-  const paginated = paginateResults((data ?? []) as any, limit)
+  const paginated = paginateResults(data ?? [], limit)
   return NextResponse.json({ data: paginated.data, appointments: paginated.data, nextCursor: paginated.nextCursor }, {
     headers: { "Cache-Control": "private, no-store" },
   })

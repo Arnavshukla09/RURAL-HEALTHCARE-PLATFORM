@@ -34,7 +34,7 @@ for (const file of [...walkFiles('app'), ...walkFiles('components')].filter(file
       const attr = name => attributes.find(item => item.name.getText(parsed) === name)?.initializer
       const literal = name => { const value = attr(name); return value && ts.isStringLiteral(value) ? value.text : '' }
       const handlers = attributes.filter(item => events.has(item.name.getText(parsed)))
-      const wrapper = tag === 'Button' && attr('asChild')
+      const wrapper = tag === 'Button' && attributes.some(item => item.name.getText(parsed) === 'asChild')
       if (!wrapper && (tags.has(tag) || handlers.length)) {
         const index = ordinals[tag] = (ordinals[tag] || 0) + 1
         const id = literal('data-voice-control') || 'ui.' + crypto.createHash('sha256').update(relative + ':' + tag + ':' + index + ':' + node.getText(parsed)).digest('hex').slice(0, 16)

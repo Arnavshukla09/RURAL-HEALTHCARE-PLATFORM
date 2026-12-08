@@ -32,7 +32,20 @@ export function VoiceAssistant() {
   const previousLocale = useRef(language)
   const previousPath = useRef(pathname)
   const scroll = useRef<HTMLDivElement>(null)
+  const launcher = useRef<HTMLButtonElement>(null)
+  const panel = useRef<HTMLElement>(null)
+  const focusTarget = useRef<"panel" | "launcher" | null>(null)
   const errorKey = useRef("")
+  useEffect(() => {
+    if (open && focusTarget.current === "panel") panel.current?.focus({ preventScroll: true })
+    if (!open && focusTarget.current === "launcher") launcher.current?.focus({ preventScroll: true })
+    focusTarget.current = null
+  }, [open])
+  const closeAssistant = () => {
+    focusTarget.current = panel.current?.contains(document.activeElement) ? "launcher" : null
+    voice.stop()
+    setOpen(false)
+  }
   const submit = async (text: string, fresh = false): Promise<void> => {
     const intent = detectAssistantIntent(text, language).intent
     const command = detectControlCommand(text, language)
@@ -45,7 +58,7 @@ export function VoiceAssistant() {
       }
     }
     const ownCommand = (key: "close" | "downloadOffline" | "listen" | "replay", aliases: string[]) => [workflow.prompt(key), ...aliases].some(value => input === normalizeAssistantText(value))
-    if (ownCommand("close", ["close assistant", "close chatbot"])) { voice.stop(); setOpen(false); return }
+    if (ownCommand("close", ["close assistant", "close chatbot"])) { closeAssistant(); return }
     if (ownCommand("downloadOffline", ["prepare offline", "download offline guidance"])) { if (online && !installing) await prepareOffline(); else workflow.say(workflow.prompt("onlineRequired")); return }
     if (ownCommand("listen", ["start listening", "start voice"])) { if (!beaconActive && !pathname.startsWith("/teleconsult/room")) voice.toggleListen(); return }
     if (ownCommand("replay", ["listen again"])) { if (!beaconActive && !pathname.startsWith("/teleconsult/room")) { voice.enable(); if (lastReply) await voice.speakReply(lastReply.content) }; return }
@@ -149,6 +162,7 @@ export function VoiceAssistant() {
     finally { setInstalling(false) }
   }
   const openAssistant = () => {
+    focusTarget.current = "panel"
     setOpen(true); errorKey.current = ""; spoken.current = null
     if (!beaconActive && !pathname.startsWith("/teleconsult/room")) {
       voice.enable()
@@ -164,13 +178,13 @@ export function VoiceAssistant() {
       @keyframes rural-blink{0%,94%,98%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
       @media(prefers-reduced-motion:reduce){.rural-avatar-eyes,.rural-avatar-mouth{animation:none!important}}
     `}</style>
-    {!open && <button data-voice-control="ui.a22bf1e71c1028f5" type="button" onClick={openAssistant} aria-label={t("welcome")} data-testid="assistant-open"
+    {!open && <button data-voice-control="ui.a22bf1e71c1028f5" ref={launcher} type="button" onClick={openAssistant} aria-label={t("welcome")} data-testid="assistant-open"
       className="fixed bottom-20 right-4 z-50 flex h-[72px] w-[72px] items-center justify-center rounded-full border-4 border-white bg-teal-700 shadow-xl transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-teal-600 md:bottom-6 md:right-6">
       <AvatarFace state="idle"/><span className="absolute -bottom-1 -left-1 rounded-full bg-white p-1 text-teal-700"><Mic size={16}/></span>
     </button>}
-    {open && <AssistantPanel workflow={workflow} voice={voice} controller={pageController} language={language} setLanguage={setLanguage}
+    {open && <AssistantPanel panelRef={panel} workflow={workflow} voice={voice} controller={pageController} language={language} setLanguage={setLanguage}
       online={online} installing={installing} offlineReady={Boolean(pack?.ready && pack.language === selectedLanguage.code)} mediaBlocked={beaconActive || pathname.startsWith("/teleconsult/room")}
-      input={input} setInput={setInput} scroll={scroll} onClose={() => { voice.stop(); setOpen(false) }} onSend={send} onRun={run} onPrepare={prepareOffline}
+      input={input} setInput={setInput} scroll={scroll} onClose={closeAssistant} onSend={send} onRun={run} onPrepare={prepareOffline}
       onAccessibility={() => { submit(pageController.prompt("accessibility")).catch(() => {}) }}/>}
 
   </div>

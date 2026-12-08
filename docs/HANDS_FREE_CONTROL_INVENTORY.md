@@ -1,10 +1,10 @@
 # Hands-free control inventory
 
-Source commit: `d4aeb5f58c54e5b489e2fcef08261d0c282deebb`. Generated 23 November 2026.
+Source commit: `df05bdca3767834bf7af09db1e6f797dd94b609f`. Generated 2026-12-08.
 
 **Implemented source registration inventory, not device or end-to-end coverage certification.** These are static JSX templates; one facility-card template may render many buttons. A reachable template can be hidden or disabled at runtime. Dispositions include executable controls, containers, avatar-owned controls and explicit handoffs. Role permissions must be evaluated by the server and active UI state.
 
-Scanned 28 page entries, 499 reachable control templates in 100 source files, including 104 shared/global templates.
+Scanned 28 page entries, 501 reachable control templates in 100 source files, including 103 shared/global templates.
 
 The inventory excludes input values, credentials and conversation data. Handler names and label expressions are source references. Native dialogs and third-party widget controls need separate adapters/exclusions. File/line/column IDs identify audit candidates, not future stable runtime action IDs. The JSON companion preserves these IDs and route associations.
 
@@ -15,28 +15,28 @@ The inventory excludes input values, credentials and conversation data. Handler 
 | components/LanguageSuggestionBanner.tsx:110 | button | Switch to {meta.nativeName} | handleAccept | ui.acab67c248fc4ab4 / confirm |
 | components/LanguageSuggestionBanner.tsx:117 | button | Keep {language === "hi" ? "हिन्दी" : "English"} | handleDismiss | ui.45c346c083948b8a / confirm |
 | components/LanguageSuggestionBanner.tsx:123 | button | Dismiss language suggestion | handleDismiss | ui.a34b98fc0dab5184 / confirm |
-| components/voice-assistant/index.tsx:167 | button | {t("welcome")} | openAssistant | ui.a22bf1e71c1028f5 / assistant |
-| components/voice-assistant/AssistantPanel.tsx:55 | button | {controller.prompt("accessibility")} | no direct handler: inspect wiring | ui.69cdcd9ecaa9d407 / assistant |
-| components/voice-assistant/AssistantPanel.tsx:56 | button | {labels.settings} | setSettingsOpen | ui.8325c9a5a93fd6d8 / assistant |
-| components/voice-assistant/AssistantPanel.tsx:57 | button | {t("close")} | no direct handler: inspect wiring | ui.990a6c99cc1af3ff / assistant |
-| components/voice-assistant/AssistantPanel.tsx:60 | select | {t("chooseLanguage")} | props.setLanguage | ui.8b80606d3332eb6d / assistant |
-| components/voice-assistant/AssistantPanel.tsx:63 | button | {t("downloadOffline")} | no direct handler: inspect wiring | ui.2780b6939ae9ab96 / assistant |
-| components/voice-assistant/AssistantPanel.tsx:66 | button | {labels[value]} {value === "actions" && hasActions && <span className="ms-2 inline-block h-2 w-2 rounded-full bg-teal-600"/>} | setPane | ui.6e797b6f58a9e21e / assistant |
-| components/voice-assistant/AssistantPanel.tsx:77 | button | {option.label} | controller.select | ui.88bc1f0893e2717b / assistant |
-| components/voice-assistant/AssistantPanel.tsx:78 | button | {choice.label} {choice.detail && <span className="block text-xs font-normal text-gray-500">{choice.detail}</span>} | workflow.select, workflow.say, t | ui.58626b9cb2ade380 / assistant |
-| components/voice-assistant/AssistantPanel.tsx:79 | button | {t("yesNo")} | workflow.confirm | ui.658a6b18f7f0c944 / assistant |
-| components/voice-assistant/AssistantPanel.tsx:79 | button | {t("cancel")} | workflow.confirm | ui.361a4716ee08ea42 / assistant |
-| components/voice-assistant/AssistantPanel.tsx:80 | button | {t(key)} | setPane, props.onRun | ui.942e30c956f9b2f3 / assistant |
-| components/voice-assistant/AssistantPanel.tsx:81 | button | {controller.prompt(controller.menu.length > 0 ? "more" : "options")} | voice.interrupt, workflow.cancelTask, controller.list | ui.3aff41b469e06540 / assistant |
-| components/voice-assistant/AssistantPanel.tsx:84 | a | {t("emergencyCall")} | link navigation | ui.fb8d78ae84c95c3f / assistant |
-| components/voice-assistant/AssistantPanel.tsx:85 | form | → | event.preventDefault, props.onSend | ui.9d1aaab16b8150af / assistant |
-| components/voice-assistant/AssistantPanel.tsx:85 | input | {t("textInput")} | props.setInput | ui.33b2694ab5005c31 / assistant |
-| components/voice-assistant/AssistantPanel.tsx:85 | button | {t("send")} | parent form submission | ui.41d797e82355b2ef / assistant |
-| components/voice-assistant/AssistantPanel.tsx:86 | button | {t("listen")} | no direct handler: inspect wiring | ui.43d3b9d44db0c9b7 / assistant |
-| components/voice-assistant/AssistantPanel.tsx:86 | button | {t("replay")} | voice.enable, voice.speakReply | ui.18cbf23cb6405eaf / assistant |
-| components/voice-assistant/AssistantPanel.tsx:86 | button | {t("stop")} | no direct handler: inspect wiring | ui.f88049b789a89920 / assistant |
-| components/voice-assistant/AssistantPanel.tsx:87 | button | {controller.prompt("cancelTask")} | cancel | ui.6bf10c81f8905fba / assistant |
-| components/voice-assistant/AssistantPanel.tsx:87 | button | {t("emergency")} | props.onRun | ui.41f7f8e77eec6464 / assistant |
+| components/voice-assistant/index.tsx:181 | button | {t("welcome")} | openAssistant | ui.a22bf1e71c1028f5 / assistant |
+| components/voice-assistant/AssistantPanel.tsx:57 | button | {controller.prompt("accessibility")} | no direct handler: inspect wiring | ui.69cdcd9ecaa9d407 / assistant |
+| components/voice-assistant/AssistantPanel.tsx:58 | button | {labels.settings} | setSettingsOpen | ui.8325c9a5a93fd6d8 / assistant |
+| components/voice-assistant/AssistantPanel.tsx:59 | button | {t("close")} | no direct handler: inspect wiring | ui.990a6c99cc1af3ff / assistant |
+| components/voice-assistant/AssistantPanel.tsx:62 | select | {t("chooseLanguage")} | props.setLanguage | ui.8b80606d3332eb6d / assistant |
+| components/voice-assistant/AssistantPanel.tsx:65 | button | {t("downloadOffline")} | no direct handler: inspect wiring | ui.2780b6939ae9ab96 / assistant |
+| components/voice-assistant/AssistantPanel.tsx:68 | button | {labels[value]} {value === "actions" && hasActions && <span className="ms-2 inline-block h-2 w-2 rounded-full bg-teal-600"/>} | setPane | ui.6e797b6f58a9e21e / assistant |
+| components/voice-assistant/AssistantPanel.tsx:79 | button | {option.label} | controller.select | ui.88bc1f0893e2717b / assistant |
+| components/voice-assistant/AssistantPanel.tsx:80 | button | {choice.label} {choice.detail && <span className="block text-xs font-normal text-gray-500">{choice.detail}</span>} | workflow.select, workflow.say, t | ui.58626b9cb2ade380 / assistant |
+| components/voice-assistant/AssistantPanel.tsx:81 | button | {t("yesNo")} | workflow.confirm | ui.658a6b18f7f0c944 / assistant |
+| components/voice-assistant/AssistantPanel.tsx:81 | button | {t("cancel")} | workflow.confirm | ui.361a4716ee08ea42 / assistant |
+| components/voice-assistant/AssistantPanel.tsx:82 | button | {t(key)} | setPane, props.onRun | ui.942e30c956f9b2f3 / assistant |
+| components/voice-assistant/AssistantPanel.tsx:83 | button | {controller.prompt(controller.menu.length > 0 ? "more" : "options")} | voice.interrupt, workflow.cancelTask, controller.list | ui.3aff41b469e06540 / assistant |
+| components/voice-assistant/AssistantPanel.tsx:86 | a | {t("emergencyCall")} | link navigation | ui.fb8d78ae84c95c3f / assistant |
+| components/voice-assistant/AssistantPanel.tsx:87 | form | → | event.preventDefault, props.onSend | ui.9d1aaab16b8150af / assistant |
+| components/voice-assistant/AssistantPanel.tsx:87 | input | {t("textInput")} | props.setInput | ui.33b2694ab5005c31 / assistant |
+| components/voice-assistant/AssistantPanel.tsx:87 | button | {t("send")} | parent form submission | ui.41d797e82355b2ef / assistant |
+| components/voice-assistant/AssistantPanel.tsx:88 | button | {t("listen")} | no direct handler: inspect wiring | ui.43d3b9d44db0c9b7 / assistant |
+| components/voice-assistant/AssistantPanel.tsx:88 | button | {t("replay")} | voice.enable, voice.speakReply | ui.18cbf23cb6405eaf / assistant |
+| components/voice-assistant/AssistantPanel.tsx:88 | button | {t("stop")} | no direct handler: inspect wiring | ui.f88049b789a89920 / assistant |
+| components/voice-assistant/AssistantPanel.tsx:89 | button | {controller.prompt("cancelTask")} | cancel | ui.6bf10c81f8905fba / assistant |
+| components/voice-assistant/AssistantPanel.tsx:89 | button | {t("emergency")} | props.onRun | ui.41f7f8e77eec6464 / assistant |
 | components/PwaUpdaterAndInstaller.tsx:149 | Button | {en ? "Reload" : "रीलोड"} | handleApplyUpdate | ui.34a17ca82a3edff6 / confirm |
 | components/PwaUpdaterAndInstaller.tsx:176 | Button | {en ? "Install" : "इंस्टॉल"} | handleInstallClick | ui.f163facae17b696d / confirm |
 | components/PwaUpdaterAndInstaller.tsx:183 | button | Dismiss | handleDismissBanner | ui.742887fa1b993e93 / confirm |
@@ -62,37 +62,36 @@ The inventory excludes input values, credentials and conversation data. Handler 
 | components/Footer.tsx:191 | Button | LinkedIn | no direct handler: inspect wiring | ui.19995574bc8e084b / confirm |
 | components/Footer.tsx:195 | a | Email | link navigation | ui.971189deea086038 / link |
 | components/Footer.tsx:196 | Button | Email | no direct handler: inspect wiring | ui.747f44182cd4fa25 / confirm |
-| components/header/index.tsx:110 | div | {en ? "RuralHealth" : "ग्रामीण स्वास्थ्य"} [dynamic content] | go | ui.97c3a73eeb7cfd62 / confirm |
-| components/header/parts/MobileMenu.tsx:62 | button | {item.label} | onGo | ui.56fb054a105d7f1b / local |
-| components/header/parts/MobileMenu.tsx:72 | button | {en ? "Emergency" : "आपातकाल"} | onGo | ui.bc0c7b4455f5572d / local |
-| components/header/parts/MobileMenu.tsx:87 | button | {item.label} | onGo | ui.0cbe5463fc60f759 / local |
-| components/header/parts/MobileMenu.tsx:104 | button | {item.label} | onGo | ui.c912ae6b42347bb1 / local |
-| components/header/parts/MobileMenu.tsx:126 | button | {item.label} | onGo | ui.ce0e7d4f08ede2d0 / local |
-| components/header/parts/MobileMenu.tsx:141 | button | {en ? "Emergency" : "आपातकाल"} | onGo | ui.ca79dd067c0f02d9 / local |
-| components/header/parts/MobileMenu.tsx:158 | button | {l.nativeName} | setLanguage, setMobileMenuOpen | ui.9bc49ff927622cfc / local |
-| components/header/parts/MobileMenu.tsx:175 | button | {en ? "Logout" : "लॉगआउट"} | onLogout | ui.b644278e54304d80 / confirm |
-| components/header/parts/MobileMenu.tsx:183 | Link | {en ? "Login / Register" : "लॉगिन / पंजीकरण"} | setMobileMenuOpen | ui.4f0c1a9dc3b76beb / link |
-| components/header/parts/MobileMenu.tsx:188 | Button | {en ? "Login / Register" : "लॉगिन / पंजीकरण"} | no direct handler: inspect wiring | ui.9e2b6c402ae34d33 / confirm |
+| components/header/index.tsx:135 | button | {en ? "RuralHealth home" : "ग्रामीण स्वास्थ्य होम"} | go | ui.97c3a73eeb7cfd62 / confirm |
+| components/header/parts/MobileMenu.tsx:64 | button | {item.label} | onGo | ui.56fb054a105d7f1b / local |
+| components/header/parts/MobileMenu.tsx:74 | button | {en ? "Emergency" : "आपातकाल"} | onGo | ui.bc0c7b4455f5572d / local |
+| components/header/parts/MobileMenu.tsx:89 | button | {item.label} | onGo | ui.0cbe5463fc60f759 / local |
+| components/header/parts/MobileMenu.tsx:106 | button | {item.label} | onGo | ui.c912ae6b42347bb1 / local |
+| components/header/parts/MobileMenu.tsx:128 | button | {item.label} | onGo | ui.ce0e7d4f08ede2d0 / local |
+| components/header/parts/MobileMenu.tsx:143 | button | {en ? "Emergency" : "आपातकाल"} | onGo | ui.ca79dd067c0f02d9 / local |
+| components/header/parts/MobileMenu.tsx:160 | button | {l.nativeName} | setLanguage, setMobileMenuOpen, event.currentTarget.closest | ui.9bc49ff927622cfc / local |
+| components/header/parts/MobileMenu.tsx:178 | button | {en ? "Logout" : "लॉगआउट"} | onLogout | ui.b644278e54304d80 / confirm |
+| components/header/parts/MobileMenu.tsx:187 | Link | {en ? "Login / Register" : "लॉगिन / पंजीकरण"} | setMobileMenuOpen | ui.4f0c1a9dc3b76beb / link |
 | components/header/parts/UserMenu.tsx:76 | button | Select language | setLangDropOpen | ui.0fc8b60655e6d8dd / local |
-| components/header/parts/UserMenu.tsx:99 | button | {l.nativeName} {l.name} {language === l.code && <Check className="h-3.5 w-3.5 text-teal-600" />} | setLanguage, setLangDropOpen | ui.6b905cd00f040aee / local |
-| components/header/parts/UserMenu.tsx:127 | button | {user.name} | setUserDropOpen | ui.b676390641cad373 / local |
-| components/header/parts/UserMenu.tsx:160 | button | {en ? "Dashboard" : "डैशबोर्ड"} | onGo | ui.e026c45828ae746a / local |
-| components/header/parts/UserMenu.tsx:168 | button | {en ? "Patient Records" : "मरीज़ रिकॉर्ड"} | onGo | ui.7b956c377b82c0b5 / local |
-| components/header/parts/UserMenu.tsx:174 | button | {en ? "Appointment Requests" : "नई अनुरोध"} | onGo | ui.dc96e66960c96c7c / local |
-| components/header/parts/UserMenu.tsx:180 | button | {en ? "Appointments" : "अपॉइंटमेंट"} | onGo | ui.dcfb72b70dbe4560 / local |
-| components/header/parts/UserMenu.tsx:186 | button | {en ? "Find Doctors" : "डॉक्टर खोजें"} | onGo | ui.b53120ce220a3363 / local |
-| components/header/parts/UserMenu.tsx:192 | button | {en ? "Hospitals" : "अस्पताल"} | onGo | ui.bd4209cb75b3e89a / local |
-| components/header/parts/UserMenu.tsx:202 | button | {en ? "Manage Users" : "उपयोगकर्ता प्रबंधन"} | onGo | ui.58c47c0a0e56e69e / local |
-| components/header/parts/UserMenu.tsx:208 | button | {en ? "Campaigns" : "अभियान"} | onGo | ui.2bbf473ee899f2ea / local |
-| components/header/parts/UserMenu.tsx:214 | button | {en ? "Appointments" : "अपॉइंटमेंट"} | onGo | ui.619f066a13f32c6a / local |
-| components/header/parts/UserMenu.tsx:220 | button | {en ? "Records" : "रिकॉर्ड"} | onGo | ui.1de631a95db634df / local |
-| components/header/parts/UserMenu.tsx:226 | button | {en ? "Find Doctors" : "डॉक्टर खोजें"} | onGo | ui.c586a27c38836477 / local |
-| components/header/parts/UserMenu.tsx:232 | button | {en ? "Hospitals" : "अस्पताल"} | onGo | ui.c3a9069f64125cfc / local |
-| components/header/parts/UserMenu.tsx:238 | button | {en ? "Send Notifications" : "सूचनाएं भेजें"} | onGo | ui.ad890ba90b0c9548 / local |
-| components/header/parts/UserMenu.tsx:247 | button | {en ? "Logout" : "लॉगआउट"} | onLogout | ui.291ffead52c10327 / confirm |
-| components/header/parts/UserMenu.tsx:260 | Button | {en ? "Login" : "लॉगिन"} | no direct handler: inspect wiring | ui.9a7558a5f5884bfd / confirm |
-| components/header/parts/UserMenu.tsx:267 | Button | {en ? "Emergency SOS" : "आपातकालीन एसओएस"} | onGo | ui.c6977dd8ab9d9977 / local |
-| components/header/parts/UserMenu.tsx:278 | Button | {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />} | setMobileMenuOpen | ui.14efcc2bd8643201 / local |
+| components/header/parts/UserMenu.tsx:102 | button | {l.nativeName} {l.name} {language === l.code && <Check className="h-3.5 w-3.5 text-teal-600" />} | setLanguage, setLangDropOpen, langRef.current?.querySelector | ui.6b905cd00f040aee / local |
+| components/header/parts/UserMenu.tsx:131 | button | {user.name} | setUserDropOpen | ui.b676390641cad373 / local |
+| components/header/parts/UserMenu.tsx:167 | button | {en ? "Dashboard" : "डैशबोर्ड"} | onGo | ui.e026c45828ae746a / local |
+| components/header/parts/UserMenu.tsx:175 | button | {en ? "Patient Records" : "मरीज़ रिकॉर्ड"} | onGo | ui.7b956c377b82c0b5 / local |
+| components/header/parts/UserMenu.tsx:181 | button | {en ? "Appointment Requests" : "नई अनुरोध"} | onGo | ui.dc96e66960c96c7c / local |
+| components/header/parts/UserMenu.tsx:187 | button | {en ? "Appointments" : "अपॉइंटमेंट"} | onGo | ui.dcfb72b70dbe4560 / local |
+| components/header/parts/UserMenu.tsx:193 | button | {en ? "Find Doctors" : "डॉक्टर खोजें"} | onGo | ui.b53120ce220a3363 / local |
+| components/header/parts/UserMenu.tsx:199 | button | {en ? "Hospitals" : "अस्पताल"} | onGo | ui.bd4209cb75b3e89a / local |
+| components/header/parts/UserMenu.tsx:209 | button | {en ? "Manage Users" : "उपयोगकर्ता प्रबंधन"} | onGo | ui.58c47c0a0e56e69e / local |
+| components/header/parts/UserMenu.tsx:215 | button | {en ? "Campaigns" : "अभियान"} | onGo | ui.2bbf473ee899f2ea / local |
+| components/header/parts/UserMenu.tsx:221 | button | {en ? "Appointments" : "अपॉइंटमेंट"} | onGo | ui.619f066a13f32c6a / local |
+| components/header/parts/UserMenu.tsx:227 | button | {en ? "Records" : "रिकॉर्ड"} | onGo | ui.1de631a95db634df / local |
+| components/header/parts/UserMenu.tsx:233 | button | {en ? "Find Doctors" : "डॉक्टर खोजें"} | onGo | ui.c586a27c38836477 / local |
+| components/header/parts/UserMenu.tsx:239 | button | {en ? "Hospitals" : "अस्पताल"} | onGo | ui.c3a9069f64125cfc / local |
+| components/header/parts/UserMenu.tsx:245 | button | {en ? "Send Notifications" : "सूचनाएं भेजें"} | onGo | ui.ad890ba90b0c9548 / local |
+| components/header/parts/UserMenu.tsx:254 | button | {en ? "Logout" : "लॉगआउट"} | onLogout | ui.291ffead52c10327 / confirm |
+| components/header/parts/UserMenu.tsx:267 | Link | {en ? "Login" : "लॉगिन"} | link navigation | ui.55f99e1358361bd8 / link |
+| components/header/parts/UserMenu.tsx:274 | Button | {en ? "Emergency SOS" : "आपातकालीन एसओएस"} | onGo | ui.c6977dd8ab9d9977 / local |
+| components/header/parts/UserMenu.tsx:285 | Button | {mobileMenuOpen ? en ? "Close navigation menu" : "नेविगेशन मेनू बंद करें" : en ? "Open navigation menu" : "नेविगेशन मेनू खोलें"} | setMobileMenuOpen | ui.14efcc2bd8643201 / local |
 | components/OfflineSyncBadge.tsx:112 | button | [dynamic content] {failedCount > 0 ? `${failedCount} ${en ? "failed" : "विफल"}` : `${totalWaiting} ${en ? "waiting" : "प्रतीक्षारत"}`} | setIsOpen | ui.a1f655071d82ee92 / local |
 | components/OfflineSyncBadge.tsx:154 | button | [unlabelled/dynamic] | setIsOpen | ui.4229017daab1f56d / local |
 | components/OfflineSyncBadge.tsx:248 | button | {en ? "Discard" : "हटाएं"} | handleDiscard | ui.487b61bd8ce05d50 / confirm |
@@ -114,8 +113,8 @@ The inventory excludes input values, credentials and conversation data. Handler 
 | components/header/parts/DesktopNav.tsx:83 | button | {item.label} | onGo | ui.ee8b44ed9023f131 / local |
 | components/header/parts/DesktopNav.tsx:106 | button | {item.label} | onGo | ui.c05fb82c293da213 / local |
 | components/header/parts/DesktopNav.tsx:124 | button | {en ? "My Care" : "मेरी देखभाल"} | setCareDropOpen | ui.5c92ea08ca8091ad / local |
-| components/header/parts/DesktopNav.tsx:142 | button | {item.label} | onGo | ui.554a327d8d147076 / local |
-| components/header/parts/DesktopNav.tsx:159 | button | {en ? "Emergency" : "आपातकाल"} | onGo | ui.e40b072bb6b47cb6 / local |
+| components/header/parts/DesktopNav.tsx:145 | button | {item.label} | onGo | ui.554a327d8d147076 / local |
+| components/header/parts/DesktopNav.tsx:162 | button | {en ? "Emergency" : "आपातकाल"} | onGo | ui.e40b072bb6b47cb6 / local |
 
 ## /admin/appointments
 
@@ -664,13 +663,16 @@ Entry: `app/login/page.tsx`. Local reachable templates: 21. Shared controls are 
 
 ## /offline
 
-Entry: `app/offline/page.tsx`. Local reachable templates: 3. Shared controls are listed once above.
+Entry: `app/offline/page.tsx`. Local reachable templates: 6. Shared controls are listed once above.
 
 | Source / line | Control | Label or expression | Existing handler(s) | Registered target / disposition |
 |---|---|---|---|---|
 | app/offline/page.tsx:30 | select | {t("chooseLanguage")} | setLanguage | ui.05b3498bd42fe297 / field |
 | app/offline/page.tsx:42 | Button | {t("retryConnection")} | setIsRetrying, window.location.reload | ui.ea69d1812b074d51 / local |
 | app/offline/page.tsx:57 | a | {t(contact.key)} {contact.number} | link navigation | ui.1a750c65f310a8c3 / link |
+| app/offline/page.tsx:69 | Link | {t("checkSymptoms")} {t("offlineSymptomsNote")} | link navigation | ui.ee304b30a23063e2 / link |
+| app/offline/page.tsx:72 | Link | {t("emergency")} | link navigation | ui.5323ec14c907a1f6 / link |
+| app/offline/page.tsx:73 | Link | {t("home")} | link navigation | ui.b2c28fe8b90c1295 / link |
 
 ## /
 

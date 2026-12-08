@@ -9,7 +9,7 @@
 import { NextResponse } from "next/server"
 import { z } from "zod"
 import { getPatientProfile } from "@/lib/auth/guard"
-import { parsePaginationParams, paginateResults } from "@/lib/pagination"
+import { parsePaginationParams, paginateResults, paginationContinuation } from "@/lib/pagination"
 
 export const NotificationSchema = z.object({
   title: z.string().min(1).max(200),
@@ -62,7 +62,7 @@ export async function handleGetNotifications(supabase: any, user: any, searchPar
   }
 
   if (cursor) {
-    query = query.lt("created_at", cursor.createdAt)
+    query = query.or(paginationContinuation(cursor))
   }
 
   const { data, error } = await query
@@ -70,7 +70,7 @@ export async function handleGetNotifications(supabase: any, user: any, searchPar
     return NextResponse.json({ error: "Failed to fetch notifications", code: "DB_ERROR" }, { status: 500 })
   }
 
-  const paginated = paginateResults((data ?? []) as any, limit)
+  const paginated = paginateResults(data ?? [], limit)
   return NextResponse.json(paginated, {
     headers: {
       "Cache-Control": "private, no-cache, no-store, must-revalidate",

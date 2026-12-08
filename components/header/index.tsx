@@ -87,6 +87,31 @@ export function Header() {
 
   const isActive = (key: string) => pathname === key || pathname.startsWith(key + "/")
 
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key !== "Escape") return
+
+    for (const [ref, open, setOpen] of [
+      [careRef, careDropOpen, setCareDropOpen],
+      [userRef, userDropOpen, setUserDropOpen],
+      [langRef, langDropOpen, setLangDropOpen],
+    ] as const) {
+      if (open && ref.current?.contains(event.target as Node)) {
+        event.preventDefault()
+        event.stopPropagation()
+        setOpen(false)
+        ref.current.querySelector<HTMLButtonElement>("button")?.focus()
+        return
+      }
+    }
+
+    if (mobileMenuOpen) {
+      event.preventDefault()
+      event.stopPropagation()
+      setMobileMenuOpen(false)
+      event.currentTarget.querySelector<HTMLButtonElement>('[aria-controls="mobile-navigation"]')?.focus()
+    }
+  }
+
   const headerBg =
     role === "doctor"
       ? "bg-teal-900 border-teal-800"
@@ -103,18 +128,20 @@ export function Header() {
     : "/"
 
   return (
-    <header className={`border-b sticky top-0 z-40 shadow-sm ${headerBg}`}>
+    <header onKeyDown={handleKeyDown} className={`border-b sticky top-0 z-40 shadow-sm ${headerBg}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <div data-voice-control="ui.97c3a73eeb7cfd62"
-            className="flex items-center cursor-pointer gap-2 flex-shrink-0"
+          <button data-voice-control="ui.97c3a73eeb7cfd62"
+            type="button"
+            aria-label={en ? "RuralHealth home" : "ग्रामीण स्वास्थ्य होम"}
+            className="flex items-center cursor-pointer gap-2 flex-shrink-0 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600"
             onClick={() => go(homeDestination)}
           >
             <Heart
               className={`h-6 w-6 ${role !== "patient" ? "text-white" : "text-teal-600"}`}
             />
-            <div className="flex items-center gap-1.5">
+            <span className="flex items-center gap-1.5">
               <span
                 className={`text-base font-bold hidden sm:block ${
                   role !== "patient" ? "text-white" : "text-teal-700"
@@ -129,8 +156,8 @@ export function Header() {
                   {badge.label}
                 </span>
               )}
-            </div>
-          </div>
+            </span>
+          </button>
 
           {/* Desktop Nav */}
           <DesktopNav
@@ -141,7 +168,7 @@ export function Header() {
             adminItems={adminItems}
             publicNavItems={publicNavItems}
             userCareItems={userCareItems}
-            careRef={careRef as any}
+            careRef={careRef}
             careDropOpen={careDropOpen}
             setCareDropOpen={setCareDropOpen}
             isActive={isActive}
@@ -156,10 +183,10 @@ export function Header() {
             language={language}
             setLanguage={setLanguage}
             en={en}
-            langRef={langRef as any}
+            langRef={langRef}
             langDropOpen={langDropOpen}
             setLangDropOpen={setLangDropOpen}
-            userRef={userRef as any}
+            userRef={userRef}
             userDropOpen={userDropOpen}
             setUserDropOpen={setUserDropOpen}
             mobileMenuOpen={mobileMenuOpen}

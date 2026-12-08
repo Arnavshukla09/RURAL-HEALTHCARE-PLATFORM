@@ -2,7 +2,11 @@
 
 Updated 24 November 2026. The maintenance pass locally passed 326 unit tests across 49 files, including three new source-checker regressions, and 20 Python contracts. TypeScript, lint, migration integrity, Knip, documentation/publication/client-boundary checks and production build also passed. New database/browser CI was not run in this pass. Earlier full CI evidence remains dated in [FINAL_AUDIT.md](FINAL_AUDIT.md) and [FINAL_VERIFICATION.json](reports/FINAL_VERIFICATION.json); fresh maintenance scope is in [the changelog](CHANGELOG.md). Historical mutation records below retain their original scope and are not new production tests.
 
-This document provides the authoritative record of the testing architecture, quality assurance matrix, integration contract proofs, and behavioral mutation verifications for the **Rural Healthcare Platform**.
+The **8 December 2026** quality pass locally passed **356 unit tests across 51 files**, including 24 cursor-continuation cases, five health-measurement ownership/failure cases and a styled-link registration regression. **25 Chromium journeys** passed: four header/assistant keyboard journeys, 18 existing assistant journeys with mocked speech, and three public/login/security journeys. The project-local verification skill also completed its health-information search, vaccination and schemes journey with preserved screenshots/trace and no mutating API requests or uncaught browser errors. **20 Python contracts** passed. Integration smoke passed **3 safety checks** and skipped **26 live-database cases**; authenticated role journeys, real-device speech and clinical validation were not run. See [the current verification runbook](VERIFICATION.md) for commands, evidence and prerequisites. Historical counts and evidence below remain dated.
+
+This document records the testing architecture, quality assurance matrix, integration contract proofs, and behavioral mutation verifications for the **Rural Healthcare Platform**.
+
+The current production build passed with synthetic service configuration after a network-enabled retry for the existing Google Fonts fetch. Supabase Edge-runtime and webpack cache warnings remain visible. TypeScript, ESLint, source/migration/dependency checks and documentation/publication/client-boundary gates passed. Removing the new measurement `patient_id` binding deliberately failed the ownership regression (1 failed, 4 passed); restoring the source returned all five focused cases to green. This mutation used only a deterministic transport and did not write to a database.
 
 ---
 

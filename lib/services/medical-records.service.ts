@@ -10,7 +10,7 @@ import { type NextRequest, NextResponse } from "next/server"
 import { z } from "zod"
 import { getAdminClient } from "@/lib/supabase/admin"
 import { logAuditEvent } from "@/lib/audit"
-import { parsePaginationParams, paginateResults } from "@/lib/pagination"
+import { parsePaginationParams, paginateResults, paginationContinuation } from "@/lib/pagination"
 import { ClinicalMetadataSchema, bindAppointmentRecord } from "./appointment-records.service"
 
 export const MedicalRecordSchema = z.object({
@@ -94,7 +94,7 @@ export async function handleGetMedicalRecords(supabase: any, user: any, searchPa
     }
 
     if (cursor) {
-      adminQuery = adminQuery.lt("created_at", cursor.createdAt)
+      adminQuery = adminQuery.or(paginationContinuation(cursor))
     }
 
     const { data, error } = await adminQuery
@@ -123,7 +123,7 @@ export async function handleGetMedicalRecords(supabase: any, user: any, searchPa
       details: { count: redacted.length },
     })
 
-    const paginated = paginateResults(redacted as any, limit)
+    const paginated = paginateResults(redacted, limit)
     return NextResponse.json({
       data: paginated.data,
       records: paginated.data,
@@ -152,7 +152,7 @@ export async function handleGetMedicalRecords(supabase: any, user: any, searchPa
       .limit(limit + 1)
 
     if (cursor) {
-      doctorQuery = doctorQuery.lt("created_at", cursor.createdAt)
+      doctorQuery = doctorQuery.or(paginationContinuation(cursor))
     }
 
     const { data, error } = await doctorQuery
@@ -169,7 +169,7 @@ export async function handleGetMedicalRecords(supabase: any, user: any, searchPa
       details: { count: data?.length || 0 },
     })
 
-    const paginated = paginateResults((data ?? []) as any, limit)
+    const paginated = paginateResults(data ?? [], limit)
     return NextResponse.json({
       data: paginated.data,
       records: paginated.data,
@@ -187,7 +187,7 @@ export async function handleGetMedicalRecords(supabase: any, user: any, searchPa
     .limit(limit + 1)
 
   if (cursor) {
-    query = query.lt("created_at", cursor.createdAt)
+    query = query.or(paginationContinuation(cursor))
   }
 
   const { data, error } = await query
@@ -195,7 +195,7 @@ export async function handleGetMedicalRecords(supabase: any, user: any, searchPa
     return NextResponse.json({ error: "Failed to fetch medical records", code: "DB_ERROR" }, { status: 500 })
   }
 
-  const paginated = paginateResults((data ?? []) as any, limit)
+  const paginated = paginateResults(data ?? [], limit)
   return NextResponse.json({
     data: paginated.data,
     records: paginated.data,

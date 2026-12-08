@@ -1,6 +1,6 @@
 # Architecture Document: Rural Healthcare Platform
 
-Updated **24 November 2026** for repository maintenance. Application architecture is unchanged from the recorded implementation/evidence baseline. The original subsystem structure is retained and expanded with the assistant, model fallback and current security boundaries. This is a source architecture guide; it does not attest the live deployment, all devices or clinical certification.
+Updated **8 December 2026** for shared list continuation and keyboard-accessibility corrections. The existing subsystem structure, role checks, assistant, model fallback and security boundaries are retained. This is a source architecture guide; it does not attest the live deployment, all devices or clinical certification.
 
 ---
 
@@ -67,6 +67,10 @@ Public routes such as /, /campaigns, /camps, /directory, /emergency, /health-inf
 Maps and the floating client use dynamic loading where configured so browser-only APIs do not execute during server rendering. The current production build's shared first-load JavaScript was about **105 kB**; individual page totals vary and this is a build measurement, not a network/hardware performance guarantee. The module checker enforces imports, exports, type/lint correctness, feature size limits and unused-dependency checks.
 
 Validation tooling is separate from product modules: `scripts/ci/check_components.mjs` runs the quality commands and `component-checks.mjs` analyzes imports/exports and size limits using TypeScript's parser. The existing feature paths, runtime data and migration history are unchanged. [Contributor rules](../CONTRIBUTING.md), [repository maintenance](REPOSITORY_MAINTENANCE.md) and [the study guide](STUDY_GUIDE.md) describe maintenance and learning workflows. No tracked pre-commit hook exists.
+
+Cursor handling belongs to `lib/pagination.ts`: it validates timestamp/UUID inputs and builds the compound timestamp/ID continuation used by seven list query paths. Each caller retains its existing ownership, care and redaction rules. Health data selects `recorded_at` for both ordering and the cursor; the other lists select `created_at`. Behavioral tests exercise actual handlers through the existing Supabase client with a deterministic transport, without a live database.
+
+Health-measurement writes resolve ownership through the existing authenticated patient-profile guard before inserting validated fields. Header disclosures expose expanded state, close on Escape and restore trigger focus; the nonmodal assistant focuses only after explicit opening and returns focus on dismissal from inside the panel. Styled login links render a single interactive element, and both control scanners exclude their `Button asChild` wrapper.
 
 ### 2.3 PWA Service Worker & Storage Classes
 

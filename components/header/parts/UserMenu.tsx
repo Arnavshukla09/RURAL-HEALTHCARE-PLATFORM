@@ -74,6 +74,9 @@ export function UserMenu({
       {/* Multi-Language Dropdown */}
       <div ref={langRef} className="relative hidden sm:block">
         <button data-voice-control="ui.0fc8b60655e6d8dd"
+          type="button"
+          aria-expanded={langDropOpen}
+          aria-controls="header-language-options"
           onClick={() => setLangDropOpen((prev) => !prev)}
           className={`flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium border rounded-md transition-colors ${
             role !== "patient"
@@ -91,7 +94,7 @@ export function UserMenu({
           />
         </button>
         {langDropOpen && (
-          <div className="absolute top-full right-0 mt-1 w-56 max-h-80 overflow-y-auto bg-white rounded-xl border border-gray-100 shadow-xl py-1.5 z-50">
+          <div id="header-language-options" className="absolute top-full right-0 mt-1 w-56 max-h-80 overflow-y-auto bg-white rounded-xl border border-gray-100 shadow-xl py-1.5 z-50">
             <div className="px-3 py-1.5 border-b border-gray-100 text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
               {en ? "Choose Language / भाषा चुनें" : "भाषा चुनें / Choose Language"}
             </div>
@@ -101,6 +104,7 @@ export function UserMenu({
                 onClick={() => {
                   setLanguage(l.code)
                   setLangDropOpen(false)
+                  langRef.current?.querySelector<HTMLButtonElement>("button")?.focus()
                 }}
                 className={`w-full flex items-center justify-between px-3.5 py-2 text-xs transition-colors hover:bg-teal-50 hover:text-teal-700 ${
                   language === l.code
@@ -125,6 +129,9 @@ export function UserMenu({
       {user ? (
         <div ref={userRef} className="relative hidden sm:block">
           <button data-voice-control="ui.b676390641cad373"
+            type="button"
+            aria-expanded={userDropOpen}
+            aria-controls="header-user-options"
             onClick={() => setUserDropOpen((prev) => !prev)}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-sm font-medium transition-colors max-w-36 ${
               role !== "patient"
@@ -145,7 +152,7 @@ export function UserMenu({
             />
           </button>
           {userDropOpen && (
-            <div className="absolute top-full right-0 mt-1 w-52 bg-white rounded-xl border border-gray-100 shadow-xl py-1 z-50">
+            <div id="header-user-options" className="absolute top-full right-0 mt-1 w-52 bg-white rounded-xl border border-gray-100 shadow-xl py-1 z-50">
               <div className="px-4 py-2.5 border-b border-gray-50">
                 <p className="text-xs font-semibold text-gray-900 truncate">
                   {user.name}
@@ -256,11 +263,11 @@ export function UserMenu({
           )}
         </div>
       ) : (
-        <Link data-voice-control="ui.55f99e1358361bd8" href="/login" className="hidden sm:inline-flex">
-          <Button data-voice-control="ui.9a7558a5f5884bfd" size="sm" className="gradient-primary text-white text-xs">
+        <Button asChild size="sm" className="hidden sm:inline-flex gradient-primary text-white text-xs">
+          <Link data-voice-control="ui.55f99e1358361bd8" href="/login">
             {en ? "Login" : "लॉगिन"}
-          </Button>
-        </Link>
+          </Link>
+        </Button>
       )}
 
       {/* Mobile Direct 1-Tap SOS Button */}
@@ -276,8 +283,14 @@ export function UserMenu({
       </Button>
 
       <Button data-voice-control="ui.14efcc2bd8643201"
+        type="button"
         variant="outline"
         size="sm"
+        aria-label={mobileMenuOpen
+          ? en ? "Close navigation menu" : "नेविगेशन मेनू बंद करें"
+          : en ? "Open navigation menu" : "नेविगेशन मेनू खोलें"}
+        aria-expanded={mobileMenuOpen}
+        aria-controls="mobile-navigation"
         className={`md:hidden ${
           role !== "patient"
             ? "border-white/30 text-white bg-transparent hover:bg-white/10"

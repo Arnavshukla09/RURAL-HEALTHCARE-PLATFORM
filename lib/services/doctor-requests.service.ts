@@ -9,7 +9,7 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { z } from "zod"
 import { getPatientProfile } from "@/lib/auth/guard"
-import { parsePaginationParams, paginateResults } from "@/lib/pagination"
+import { parsePaginationParams, paginateResults, paginationContinuation } from "@/lib/pagination"
 import { getAdminClient } from "@/lib/supabase/admin"
 import { logAuditEvent } from "@/lib/audit"
 
@@ -61,13 +61,13 @@ export async function handleGetDoctorRequests(supabase: any, user: any, searchPa
     .limit(limit + 1)
 
   if (cursor) {
-    query = query.lt("created_at", cursor.createdAt)
+    query = query.or(paginationContinuation(cursor))
   }
 
   const { data, error } = await query
   if (error) return NextResponse.json({ error: "Failed to fetch doctor requests", code: "DB_ERROR" }, { status: 500 })
 
-  const paginated = paginateResults((data ?? []) as any, limit)
+  const paginated = paginateResults(data ?? [], limit)
   return NextResponse.json({
     data: paginated.data,
     requests: paginated.data,

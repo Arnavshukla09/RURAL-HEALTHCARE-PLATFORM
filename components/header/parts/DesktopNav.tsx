@@ -122,6 +122,9 @@ export function DesktopNav({
           {user && (
             <div ref={careRef} className="relative">
               <button data-voice-control="ui.5c92ea08ca8091ad"
+                type="button"
+                aria-expanded={careDropOpen}
+                aria-controls="care-navigation"
                 onClick={() => setCareDropOpen((prev) => !prev)}
                 className={`flex items-center gap-1.5 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                   userCareItems.some((i) => isActive(i.key))
@@ -137,7 +140,7 @@ export function DesktopNav({
                 />
               </button>
               {careDropOpen && (
-                <div className="absolute top-full left-0 mt-1 w-52 bg-white rounded-xl border border-gray-100 shadow-xl py-1 z-50">
+                <div id="care-navigation" className="absolute top-full left-0 mt-1 w-52 bg-white rounded-xl border border-gray-100 shadow-xl py-1 z-50">
                   {userCareItems.map((item) => (
                     <button data-voice-control="ui.554a327d8d147076"
                       key={item.key}

@@ -89,7 +89,7 @@ describe("Appointments & Auth Matrix (Phase 10, C1, C2, H2, H8)", () => {
 
   describe("Pagination Engine (H8)", () => {
     it("encodes and parses cursor params cleanly", () => {
-      const item = { id: "item-123", created_at: "2026-10-11T12:00:00.000Z" }
+      const item = { id: "11111111-1111-4111-8111-111111111111", created_at: "2026-10-11T12:00:00.000Z" }
       const cursor = encodeCursor(item)
 
       const searchParams = new URLSearchParams({ cursor, limit: "25" })
@@ -97,7 +97,7 @@ describe("Appointments & Auth Matrix (Phase 10, C1, C2, H2, H8)", () => {
 
       expect(parsed.limit).toBe(25)
       expect(parsed.cursor).toEqual({
-        id: "item-123",
+        id: item.id,
         createdAt: "2026-10-11T12:00:00.000Z",
       })
     })

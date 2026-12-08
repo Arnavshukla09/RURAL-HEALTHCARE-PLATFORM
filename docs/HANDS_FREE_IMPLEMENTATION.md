@@ -12,7 +12,7 @@ The facility toolbar orders location/search, service filters, then GPS/radius/Ne
 
 | Capability | Current behavior |
 |---|---|
-| Website mapping | 509 stamped first-party JSX templates, including error/loading surfaces; 499 candidates reachable from the 28 page entries and global layout, across 100 files. Counts include forms, wrappers and explicit handoffs, not 509 independently executable actions. |
+| Website mapping | 507 stamped first-party JSX templates, including error/loading surfaces; 501 candidates reachable from the 28 page entries and global layout, across 100 files. Styled-link wrappers count once. Counts include forms and explicit handoffs, not 507 independently executable actions. |
 | Active options | “Page options” advertises five controls at a time from the current page or active modal. “More options” advances through the snapshot. Hidden/inert controls are excluded; disabled controls are explained and cannot execute. |
 | Selection | “Select three” resolves an advertised number to its stored element, stable source registration and current fingerprint. A unique accessible name can also select a control. Ambiguous names require numbered selection. |
 | Navigation and filters | Registered links, navigation, tabs, filter choices, pagination and local state controls reuse their existing handlers. A Radix tab uses its supported Enter-key handler. |
