@@ -102,7 +102,7 @@ export function LandingPage({ language }: LandingPageProps) {
       {/* Hero Section */}
       <section className="relative bg-gradient-to-br from-blue-50 to-green-50 py-20 px-4">
         <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,3fr)] gap-12 items-center">
             <div className="space-y-8">
               <div className="space-y-4">
                 <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
@@ -113,31 +113,31 @@ export function LandingPage({ language }: LandingPageProps) {
                 </p>
               </div>
               
-              <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 w-full relative z-10">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap md:flex-nowrap gap-3 sm:gap-4 md:gap-2 w-full relative z-10">
                 <Button data-voice-control="ui.6f2a99b18f080b6c"
                   size="lg" 
                   onClick={() => router.push("/login")}
-                  className="text-sm sm:text-base md:text-lg px-5 sm:px-8 py-2.5 sm:py-3 w-full sm:w-auto justify-center rounded-xl shadow-sm whitespace-normal break-words h-auto min-h-[44px]"
+                  className="text-sm sm:text-base md:text-lg px-5 sm:px-4 py-2.5 sm:py-3 w-full sm:w-auto justify-center rounded-xl shadow-sm h-auto min-h-[44px]"
                 >
-                  <Heart className="mr-2 h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
+                  <Heart className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
                   <span>{t.hero.primaryCTA}</span>
                 </Button>
                 <Button data-voice-control="ui.bec8d013294aceff"
                   variant="outline" 
                   size="lg"
                   onClick={() => router.push("/consultation")}
-                  className="text-sm sm:text-base md:text-lg px-5 sm:px-8 py-2.5 sm:py-3 w-full sm:w-auto justify-center rounded-xl shadow-sm whitespace-normal break-words h-auto min-h-[44px]"
+                  className="text-sm sm:text-base md:text-lg px-5 sm:px-4 py-2.5 sm:py-3 w-full sm:w-auto justify-center rounded-xl shadow-sm h-auto min-h-[44px]"
                 >
-                  <Phone className="mr-2 h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
+                  <Phone className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
                   <span>{t.hero.secondaryCTA}</span>
                 </Button>
                 <Button data-voice-control="ui.141f698945606c64"
                   variant="destructive" 
                   size="lg"
                   onClick={() => router.push("/emergency")}
-                  className="text-sm sm:text-base md:text-lg px-5 sm:px-8 py-2.5 sm:py-3 bg-red-600 hover:bg-red-700 font-bold shadow-md text-white w-full sm:w-auto justify-center rounded-xl whitespace-normal break-words h-auto min-h-[44px] shrink-0"
+                  className="text-sm sm:text-base md:text-lg px-5 sm:px-4 py-2.5 sm:py-3 bg-red-600 hover:bg-red-700 font-bold shadow-md text-white w-full sm:w-auto justify-center rounded-xl h-auto min-h-[44px] shrink-0"
                 >
-                  <AlertTriangle className="mr-2 h-4 w-4 sm:h-5 sm:w-5 animate-pulse shrink-0" />
+                  <AlertTriangle className="h-4 w-4 sm:h-5 sm:w-5 animate-pulse shrink-0" />
                   <span>{language === 'en' ? 'Emergency SOS' : 'आपातकालीन SOS'}</span>
                 </Button>
               </div>
