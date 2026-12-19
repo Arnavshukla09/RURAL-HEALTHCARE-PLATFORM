@@ -29,6 +29,13 @@ describe("All-language assistant workflows", () => {
     expect(getAssistantPrompt("hi", "confirmBooking", { doctor: "Dr A", date: "24", slot: "10" })).not.toContain("{time}")
   })
 
+  it("updates assistant prompts and speech locale when switching from Telugu to English", () => {
+    expect(getAssistantPrompt("te", "welcome")).toContain("నమస్కారం")
+    expect(getAssistantPrompt("en", "welcome")).toContain("Hello. I am your health guide.")
+    expect(getSpeechLangFromCode("te")).toBe("te-IN")
+    expect(getSpeechLangFromCode("en")).toBe("en-IN")
+  })
+
   it("understands safe yes/no and spoken option numbers in each of the 13 languages", () => {
     for (const { code } of ASSISTANT_LANGUAGES) {
       const phrase = ASSISTANT_PHRASES[code]

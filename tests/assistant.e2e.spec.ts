@@ -6,7 +6,7 @@ test.beforeEach(async ({ page }) => {
     const codes = ["en", "hi", "mr", "bn", "te", "ta", "gu", "kn", "pa", "or", "ml", "as", "ur"]
     Object.defineProperty(window, "speechSynthesis", { configurable: true, value: {
       getVoices: () => codes.map(code => ({ lang: `${code}-IN`, localService: true, name: code, default: code === "en", voiceURI: code })),
-      speak: (utterance: SpeechSynthesisUtterance) => { (window as any).__speechCalls = ((window as any).__speechCalls || 0) + 1; if (!(window as any).__holdSpeech) setTimeout(() => utterance.onend?.({} as SpeechSynthesisEvent), 10) },
+      speak: (utterance: SpeechSynthesisUtterance) => { (window as any).__speechCalls = ((window as any).__speechCalls || 0) + 1; (window as any).__speechLocales = [...((window as any).__speechLocales || []), utterance.lang]; if (!(window as any).__holdSpeech) setTimeout(() => utterance.onend?.({} as SpeechSynthesisEvent), 10) },
       cancel: () => {}, addEventListener: () => {}, removeEventListener: () => {},
     } })
     // Fake voice records cannot be assigned to a real native utterance.voice setter.
@@ -72,6 +72,56 @@ test("all13 language options include Assamese and Urdu direction", async ({ page
   await expect(guide).toContainText("স্বাস্থ্য")
   await selector.selectOption("ur")
   await expect(page.getByTestId("voice-assistant")).toHaveAttribute("dir", "rtl")
+})
+
+test("switching from Telugu to English restores the page and assistant immediately", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("rhcp_language", "te"))
+  await page.addInitScript(() => {
+    document.addEventListener("DOMContentLoaded", () => {
+      const selector = document.createElement("select")
+      selector.className = "goog-te-combo"
+      selector.add(new Option("English", ""))
+      selector.add(new Option("Telugu", "te"))
+      selector.addEventListener("change", () => {
+        const translations = new Map([
+          ["main h1", "గ్రామీణ సమాజాలను నాణ్యమైన ఆరోగ్య సంరక్షణతో అనుసంధానించడం"],
+          ["main section p", "డిజిటల్ ఆవిష్కరణల ద్వారా గ్రామాలకు మరియు వైద్య సంరక్షణకు మధ్య ఉన్న అంతరాన్ని పూడ్చడం"],
+          ['main button[data-voice-control="ui.141f698945606c64"] span', "అత్యవసర SOS"],
+        ])
+        for (const [targetSelector, translated] of translations) {
+          const element = document.querySelector<HTMLElement>(targetSelector)
+          if (!element) continue
+          element.dataset.originalText ||= element.textContent || ""
+          element.textContent = selector.value
+            ? translated
+            : element.dataset.originalText
+        }
+      })
+      document.body.append(selector)
+    }, { once: true })
+  })
+  await page.goto("/")
+  await expect(page.locator("html")).toHaveAttribute("lang", "te")
+
+  const guide = await openGuide(page)
+  await expect(guide).toContainText("నమస్కారం")
+
+  const heading = page.getByRole("heading", { level: 1 })
+  await expect(heading).toContainText("గ్రామీణ")
+  await expect(page.locator("main section p").first()).toContainText("డిజిటల్ ఆవిష్కరణల")
+  await expect(page.locator('main button[data-voice-control="ui.141f698945606c64"] span')).toContainText("అత్యవసర SOS")
+
+  await page.getByRole("button", { name: "Select language", exact: true }).click()
+  const options = page.locator("#header-language-options")
+  await options.getByRole("button", { name: "English English", exact: true }).click()
+
+  await expect(page.locator("html")).toHaveAttribute("lang", "en")
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Connecting Rural Communities")
+  await expect(page.locator("main section p").first()).toContainText("Bridging the gap")
+  await expect(page.locator('main button[data-voice-control="ui.141f698945606c64"] span')).toHaveText("Emergency SOS")
+  await expect(guide).toContainText("Hello. I am your health guide.")
+
+  await expect.poll(() => page.evaluate(() => (window as any).__speechLocales || [])).toContain("en-IN")
 })
 
 test("arbitrary URL identity cannot enter a consultation", async ({ page }) => {

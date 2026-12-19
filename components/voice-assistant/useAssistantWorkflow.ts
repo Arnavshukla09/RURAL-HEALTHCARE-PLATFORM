@@ -35,8 +35,11 @@ export function useAssistantWorkflow() {
   const sessionGeneration = useRef(0)
   const owner = user?.id || "guest"
   const prompt = useCallback((key: AssistantPromptKey, values: Record<string, string | number> = {}) => getAssistantPrompt(language, key, values), [language])
+  const languageRef = useRef(language)
+  languageRef.current = language
   const say = useCallback((content: string, isEmergency = false) => {
-    setMessages(previous => [...previous.slice(-18), { id: ++serial.current, role: "assistant", content, emergency: isEmergency }])
+    const currentLanguage = languageRef.current
+    setMessages(previous => [...previous.slice(-18), { id: ++serial.current, role: "assistant", content, emergency: isEmergency, language: currentLanguage }])
   }, [])
   useEffect(() => {
     sessionGeneration.current++; ownerGeneration.current = lifetime.current.replace(); running.current = false; setBusy(false)
@@ -52,9 +55,9 @@ export function useAssistantWorkflow() {
       setStage(nextStage)
       if (nextStage === "symptoms-intensity") setChoices(["mild", "moderate", "severe"].map((value, index) => ({ id: String(index + 1), value, label: `${index + 1}. ${prompt(value as "mild" | "moderate" | "severe")}` })))
       if (nextStage === "symptoms-temperature") setChoices([{ id: "skip", value: "skip", label: prompt("skip") }])
-      setMessages([{ id: ++serial.current, role: "assistant", content: getAssistantPrompt(language, nextStage === "book-date" ? "askDate" : stages[nextStage] || "welcome") }])
+      setMessages([{ id: ++serial.current, role: "assistant", content: getAssistantPrompt(language, nextStage === "book-date" ? "askDate" : stages[nextStage] || "welcome"), language }])
       setHydratedOwner(owner)
-    } catch { setDraft({}); setStage("idle"); setHydratedOwner(owner); setMessages([{ id: ++serial.current, role: "assistant", content: getAssistantPrompt(language, "welcome") }]) }
+    } catch { setDraft({}); setStage("idle"); setHydratedOwner(owner); setMessages([{ id: ++serial.current, role: "assistant", content: getAssistantPrompt(language, "welcome"), language }]) }
   }, [owner, language])
   useEffect(() => {
     if (owner === "guest" || hydratedOwner !== owner) return

@@ -52,8 +52,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 var l = localStorage.getItem("rhcp_language");
                 if (l) {
                   document.documentElement.lang = l;
-                  if (l !== "en") {
-                    var host = window.location.hostname;
+                  var host = window.location.hostname;
+                  if (l === "en") {
+                    document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+                    document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=" + host + ";";
+                  } else {
                     document.cookie = "googtrans=/auto/" + l + "; path=/;";
                     document.cookie = "googtrans=/auto/" + l + "; path=/; domain=" + host + ";";
                     document.cookie = "googtrans=/en/" + l + "; path=/;";

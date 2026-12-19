@@ -70,7 +70,7 @@ export function AssistantPanel(props: Props) {
     {!props.online && <p className="shrink-0 border-b bg-amber-50 px-3 py-2 text-xs text-amber-900">{t(props.offlineReady ? "offlineReady" : "offlineGuidance")}</p>}
     <div ref={scroll} id="assistant-chat-panel" role="tabpanel" aria-labelledby="assistant-chat-tab" hidden={pane !== "chat"} className="min-h-0 max-h-[380px] flex-1 overflow-y-auto p-4" data-testid="assistant-conversation">
       <div className="min-h-[160px] space-y-3">
-      {workflow.messages.map(message => <div key={message.id} className={`rounded-2xl px-3 py-2.5 text-sm leading-relaxed ${message.emergency ? "border border-red-200 bg-red-50 font-semibold text-red-900" : message.role === "assistant" ? "bg-teal-50 text-gray-900" : "ms-6 bg-gray-100 text-gray-800"}`}><p className="whitespace-pre-wrap">{message.content}</p></div>)}
+      {workflow.messages.map(message => <div key={message.id} className={`rounded-2xl px-3 py-2.5 text-sm leading-relaxed ${message.emergency ? "border border-red-200 bg-red-50 font-semibold text-red-900" : message.role === "assistant" ? "bg-teal-50 text-gray-900" : "ms-6 bg-gray-100 text-gray-800"}`}><p lang={message.language || language} className="whitespace-pre-wrap">{message.content}</p></div>)}
       {busy && <Loader2 className="mx-auto animate-spin text-teal-600" aria-label={t("working")}/>}
       </div>
     </div>

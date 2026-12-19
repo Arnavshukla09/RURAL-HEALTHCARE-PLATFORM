@@ -12,7 +12,7 @@ interface AppContextProps {
   user: UserProfile | null
   setUser: React.Dispatch<React.SetStateAction<UserProfile | null>>
   language: string
-  setLanguage: React.Dispatch<React.SetStateAction<string>>
+  setLanguage: (language: string) => void
   symptomCheckResult: SymptomResult | null
   setSymptomCheckResult: React.Dispatch<React.SetStateAction<SymptomResult | null>>
   loading: boolean
@@ -33,6 +33,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   })
 
   const [language, setLanguageState] = useState("en")
+  const [languageInitialized, setLanguageInitialized] = useState(false)
   const [symptomCheckResult, setSymptomCheckResult] = useState<SymptomResult | null>(null)
   // Loading starts true until initial session validation finishes
   const [loading, setLoading] = useState(true)
@@ -78,32 +79,35 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem("rhcp_language")
-      if (saved) setLanguageState(saved)
-    } catch {}
+    const restoreLanguage = () => {
+      let savedLanguage = "en"
+      try {
+        savedLanguage = localStorage.getItem("rhcp_language") || "en"
+      } catch {}
+      setLanguageState(savedLanguage)
+      triggerGoogleTranslate(savedLanguage, false)
+      setLanguageInitialized(true)
+    }
+
+    restoreLanguage()
+    window.addEventListener("rhcp-language-change", restoreLanguage)
+    window.addEventListener("storage", restoreLanguage)
+    return () => {
+      window.removeEventListener("rhcp-language-change", restoreLanguage)
+      window.removeEventListener("storage", restoreLanguage)
+    }
   }, [])
 
   useEffect(() => {
+    if (!languageInitialized) return
     document.documentElement.lang = language
-    try {
-      if (language !== "en" || !localStorage.getItem("rhcp_language")) {
-        triggerGoogleTranslate(language, false)
-      }
-    } catch {
-      triggerGoogleTranslate(language, false)
-    }
-  }, [language])
+  }, [language, languageInitialized])
 
-  const setLanguage: React.Dispatch<React.SetStateAction<string>> = (action) => {
-    setLanguageState((prev) => {
-      const next = typeof action === "function" ? (action as (p: string) => string)(prev) : action
-      try {
-        localStorage.setItem("rhcp_language", next)
-        window.dispatchEvent(new CustomEvent("rhcp-language-change", { detail: { language: next } }))
-      } catch {}
-      return next
-    })
+  const setLanguage = (next: string) => {
+    triggerGoogleTranslate(next, false)
+    setLanguageState(next)
+    try { localStorage.setItem("rhcp_language", next) } catch {}
+    document.documentElement.lang = next
   }
 
   useEffect(() => {
