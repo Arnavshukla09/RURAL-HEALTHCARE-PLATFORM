@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest"
+import { describe, it, expect, vi } from "vitest"
 import {
   SUPPORTED_LANGUAGES,
   STATE_CODE_TO_LANGUAGE,
@@ -9,6 +9,7 @@ import {
 } from "@/lib/i18n/detect-language"
 import { detectTier0Emergency } from "@/lib/chat/emergency"
 import { getSpeechLangFromCode } from "@/lib/ai/speech"
+import { triggerGoogleTranslate } from "@/lib/i18n/google-translate"
 
 describe("Multilingual Engine & Dialect Mapping", () => {
   it("provides all 13 major Indian languages with native endonyms and dialect metadata", () => {
@@ -35,6 +36,25 @@ describe("Multilingual Engine & Dialect Mapping", () => {
     const marathi = getLanguageMetadata("mr")
     expect(marathi.nativeName).toBe("मराठी")
     expect(marathi.dialects?.some((d) => d.includes("Varhadi"))).toBe(true)
+  })
+
+  it("uses a supported browser language and falls back to English", () => {
+    const originalWindow = Object.getOwnPropertyDescriptor(globalThis, "window")
+    const originalNavigator = Object.getOwnPropertyDescriptor(globalThis, "navigator")
+
+    try {
+      Object.defineProperty(globalThis, "window", { configurable: true, value: {} })
+      Object.defineProperty(globalThis, "navigator", { configurable: true, value: { languages: ["ta-IN", "en-US"], language: "en-US" } })
+      expect(getDeviceLanguage()).toBe("ta")
+
+      Object.defineProperty(globalThis, "navigator", { configurable: true, value: { languages: ["fr-FR"], language: "fr-FR" } })
+      expect(getDeviceLanguage()).toBe("en")
+    } finally {
+      if (originalWindow) Object.defineProperty(globalThis, "window", originalWindow)
+      else delete (globalThis as any).window
+      if (originalNavigator) Object.defineProperty(globalThis, "navigator", originalNavigator)
+      else delete (globalThis as any).navigator
+    }
   })
 
   it("maps LGD State Codes to official regional languages", () => {
@@ -142,6 +162,7 @@ describe("Multilingual Engine & Dialect Mapping", () => {
         }
       },
       querySelector: () => null,
+      documentElement: { classList: { remove: () => {} } },
     }
 
     class MockNode {
@@ -185,6 +206,7 @@ describe("Multilingual Engine & Dialect Mapping", () => {
 
     mockDocument.querySelectorAll = () => [mockBanner]
     mockDocument.body = {
+      classList: { remove: () => {} },
       style: {
         top: "40px",
         position: "relative",
@@ -231,6 +253,12 @@ describe("Multilingual Engine & Dialect Mapping", () => {
       expect(mockSelect.value).toBe("mr")
       expect(eventFired).toBe(true)
 
+      eventFired = false
+      triggerGoogleTranslate("en", false)
+      expect(mockSelect.value).toBe("")
+      expect(eventFired).toBe(true)
+      expect(mockDocument.cookie).toBe("")
+
       // 4. Banner frame suppression test
       hideGoogleTranslateBanner()
       expect(mockBanner.style.properties["display"]).toBe("none")
@@ -242,6 +270,46 @@ describe("Multilingual Engine & Dialect Mapping", () => {
       ;(globalThis as any).document = originalDocument
       ;(globalThis as any).window = originalWindow
       ;(globalThis as any).Node = originalNode
+    }
+  })
+
+  it("cancels pending translation retries when reverting to English", () => {
+    const originalDocument = globalThis.document
+    const originalWindow = globalThis.window
+    const originalConsoleWarn = console.warn
+    const mockSelect = { value: "hi", dispatchEvent: vi.fn() }
+    let comboAvailable = false
+    const cookieWrites: string[] = []
+    const mockWindow: any = { location: { hostname: "ruralhealth.in", reload: vi.fn() } }
+    const mockDocument: any = {
+      set cookie(value: string) { cookieWrites.push(value) },
+      body: { classList: { remove: vi.fn() }, style: {} },
+      documentElement: { classList: { remove: vi.fn() } },
+      querySelector: (selector: string) => selector === ".goog-te-combo" && comboAvailable ? mockSelect : null,
+      querySelectorAll: () => [],
+    }
+
+    ;(globalThis as any).window = mockWindow
+    ;(globalThis as any).document = mockDocument
+    vi.useFakeTimers()
+
+    try {
+      triggerGoogleTranslate("hi")
+      expect(vi.getTimerCount()).toBe(1)
+
+      comboAvailable = true
+      triggerGoogleTranslate("en")
+      expect(mockSelect.value).toBe("")
+      expect(mockSelect.dispatchEvent).toHaveBeenCalledOnce()
+      expect(cookieWrites).toContain("googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=ruralhealth.in")
+
+      vi.advanceTimersByTime(300)
+      expect(vi.getTimerCount()).toBe(0)
+    } finally {
+      vi.useRealTimers()
+      ;(globalThis as any).document = originalDocument
+      ;(globalThis as any).window = originalWindow
+      console.warn = originalConsoleWarn
     }
   })
 

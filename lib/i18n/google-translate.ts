@@ -16,6 +16,8 @@ declare global {
   }
 }
 
+let pendingTranslationRetry: ReturnType<typeof setInterval> | undefined
+
 /**
  * Patch DOM methods to avoid React crashing with:
  * "NotFoundError: Failed to execute 'removeChild' on 'Node'"
@@ -183,21 +185,29 @@ export function retranslateCurrentPage(langCode: string) {
 export function triggerGoogleTranslate(langCode: string, allowReload = false) {
   if (typeof window === "undefined" || typeof document === "undefined") return
 
+  if (pendingTranslationRetry) {
+    clearInterval(pendingTranslationRetry)
+    pendingTranslationRetry = undefined
+  }
+
   // 1. Update googtrans cookies
   setTranslateCookie(langCode)
 
   // 2. Suppress any banner frame that might appear
   hideGoogleTranslateBanner()
 
-  // 3. If reverting to English, remove translation classes and trigger reload if DOM was altered
+  // 3. Select English in the widget so it restores text nodes it translated outside React.
   if (langCode === "en") {
     document.documentElement.classList.remove("translated-ltr", "translated-rtl")
     document.body?.classList.remove("translated-ltr", "translated-rtl")
 
     const select = document.querySelector<HTMLSelectElement>(".goog-te-combo")
-    if (select && select.value !== "") {
+    if (select) {
+      // Google Translate uses the empty option to restore the original page language.
       select.value = ""
-      select.dispatchEvent(new Event("change"))
+      select.dispatchEvent(new Event("change", { bubbles: true }))
+      setTimeout(hideGoogleTranslateBanner, 50)
+      setTimeout(hideGoogleTranslateBanner, 300)
     }
 
     try {
@@ -228,12 +238,13 @@ export function triggerGoogleTranslate(langCode: string, allowReload = false) {
   // 5. Retry finding .goog-te-combo if script is still initializing
   let attempts = 0
   const maxAttempts = 6
-  const interval = setInterval(() => {
+  pendingTranslationRetry = setInterval(() => {
     attempts++
     hideGoogleTranslateBanner()
     const retrySelect = document.querySelector<HTMLSelectElement>(".goog-te-combo")
     if (retrySelect) {
-      clearInterval(interval)
+      if (pendingTranslationRetry) clearInterval(pendingTranslationRetry)
+      pendingTranslationRetry = undefined
       if (retrySelect.value !== langCode) {
         retrySelect.value = langCode
         retrySelect.dispatchEvent(new Event("change"))
@@ -241,7 +252,8 @@ export function triggerGoogleTranslate(langCode: string, allowReload = false) {
       setTimeout(hideGoogleTranslateBanner, 50)
       setTimeout(hideGoogleTranslateBanner, 300)
     } else if (attempts >= maxAttempts) {
-      clearInterval(interval)
+      if (pendingTranslationRetry) clearInterval(pendingTranslationRetry)
+      pendingTranslationRetry = undefined
       if (allowReload && langCode !== "en") {
         window.location.reload()
       }

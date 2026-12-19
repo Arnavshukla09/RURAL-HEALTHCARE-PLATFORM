@@ -12,7 +12,7 @@ import type React from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { AlertTriangle, LogOut } from "lucide-react"
-import { SUPPORTED_LANGUAGES } from "@/lib/i18n/detect-language"
+import { getDeviceLanguage, SUPPORTED_LANGUAGES } from "@/lib/i18n/detect-language"
 import type { NavItem, UserCareItem } from "../types"
 import type { UserProfile } from "@/types"
 
@@ -155,6 +155,17 @@ export function MobileMenu({
         <div className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider px-2">
           {en ? "Language / भाषा" : "भाषा / Language"}
         </div>
+        <button
+          type="button"
+          onClick={event => {
+            setLanguage(getDeviceLanguage())
+            setMobileMenuOpen(false)
+            event.currentTarget.closest("header")?.querySelector<HTMLButtonElement>('[aria-controls="mobile-navigation"]')?.focus()
+          }}
+          className="mx-1 rounded-md border border-gray-200 bg-white px-2.5 py-1 text-xs font-medium text-gray-700 transition hover:bg-gray-50"
+        >
+          {en ? "Use device language" : "डिवाइस की भाषा"}
+        </button>
         <div className="flex flex-wrap gap-1 px-1">
           {SUPPORTED_LANGUAGES.map((l) => (
             <button data-voice-control="ui.9bc49ff927622cfc"

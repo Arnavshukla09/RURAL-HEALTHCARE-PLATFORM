@@ -23,7 +23,7 @@ import {
 } from "lucide-react"
 import { NotificationBell } from "@/components/NotificationBell"
 import { OfflineSyncBadge } from "@/components/OfflineSyncBadge"
-import { SUPPORTED_LANGUAGES, getLanguageMetadata } from "@/lib/i18n/detect-language"
+import { SUPPORTED_LANGUAGES, getDeviceLanguage, getLanguageMetadata } from "@/lib/i18n/detect-language"
 import type { RoleBadgeConfig } from "../types"
 import type { UserProfile } from "@/types"
 
@@ -98,6 +98,17 @@ export function UserMenu({
             <div className="px-3 py-1.5 border-b border-gray-100 text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
               {en ? "Choose Language / भाषा चुनें" : "भाषा चुनें / Choose Language"}
             </div>
+            <button
+              type="button"
+              onClick={() => {
+                setLanguage(getDeviceLanguage())
+                setLangDropOpen(false)
+                langRef.current?.querySelector<HTMLButtonElement>("button")?.focus()
+              }}
+              className="w-full px-3.5 py-2 text-left text-xs text-gray-700 transition-colors hover:bg-teal-50 hover:text-teal-700"
+            >
+              {en ? "Use device language" : "डिवाइस की भाषा उपयोग करें"}
+            </button>
             {SUPPORTED_LANGUAGES.map((l) => (
               <button data-voice-control="ui.6b905cd00f040aee"
                 key={l.code}

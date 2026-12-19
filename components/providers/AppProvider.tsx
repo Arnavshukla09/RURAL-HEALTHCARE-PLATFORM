@@ -80,24 +80,27 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const saved = localStorage.getItem("rhcp_language")
-      if (saved) {
-        setLanguageState(saved)
-        document.documentElement.lang = saved
-        if (saved !== "en") {
-          triggerGoogleTranslate(saved, false)
-        }
-      }
+      if (saved) setLanguageState(saved)
     } catch {}
   }, [])
+
+  useEffect(() => {
+    document.documentElement.lang = language
+    try {
+      if (language !== "en" || !localStorage.getItem("rhcp_language")) {
+        triggerGoogleTranslate(language, false)
+      }
+    } catch {
+      triggerGoogleTranslate(language, false)
+    }
+  }, [language])
 
   const setLanguage: React.Dispatch<React.SetStateAction<string>> = (action) => {
     setLanguageState((prev) => {
       const next = typeof action === "function" ? (action as (p: string) => string)(prev) : action
       try {
         localStorage.setItem("rhcp_language", next)
-        document.documentElement.lang = next
         window.dispatchEvent(new CustomEvent("rhcp-language-change", { detail: { language: next } }))
-        triggerGoogleTranslate(next, false)
       } catch {}
       return next
     })
